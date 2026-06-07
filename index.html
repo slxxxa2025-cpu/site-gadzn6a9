@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0B0E1A">
+<title>صور وكلمات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0E1A;
+  --bg2:#111425;
+  --card:#191D35;
+  --card2:#1F2440;
+  --gold:#F5C518;
+  --gold2:#FFE066;
+  --green:#22C55E;
+  --green2:#16A34A;
+  --red:#EF4444;
+  --blue:#3B82F6;
+  --purple:#8B5CF6;
+  --text:#FFFFFF;
+  --text2:#8892B0;
+  --text3:#4A5568;
+  --r:16px;
+  --r2:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;direction:rtl;position:relative}
+
+/* SCREENS */
+.screen{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden;background:var(--bg)}
+.screen.active{display:flex}
+
+/* ===================== HOME ===================== */
+#home{background:linear-gradient(170deg,#0D1229 0%,#0B0E1A 60%)}
+.home-scroll{overflow-y:auto;flex:1;padding:0 18px 30px}
+.home-top{display:flex;justify-content:space-between;align-items:center;padding:52px 18px 0;margin-bottom:24px}
+.icon-btn{background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:14px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.icon-btn:active{background:var(--card2)}
+.top-coins{background:var(--card);border:1px solid rgba(255,215,24,0.2);border-radius:50px;padding:8px 16px;display:flex;align-items:center;gap:8px}
+.top-coins span{font-weight:800;font-size:16px;color:var(--gold)}
+
+/* Hero */
+.hero{text-align:center;margin-bottom:24px}
+.hero-icon{width:80px;height:80px;margin:0 auto 16px;background:linear-gradient(135deg,#1e2d6b,#2d1b6e);border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(91,60,200,0.35)}
+.hero h1{font-size:32px;font-weight:900;background:linear-gradient(135deg,#fff 40%,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--text2);font-size:15px;margin-top:6px;font-weight:500}
+
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat-card{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:var(--r);padding:14px 10px;text-align:center;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent,var(--gold))}
+.stat-card.red::before{background:var(--red)}
+.stat-card.blue::before{background:var(--blue)}
+.stat-icon{margin-bottom:6px}
+.stat-val{font-size:22px;font-weight:900;color:var(--gold);display:block;line-height:1}
+.stat-lbl{font-size:11px;color:var(--text2);margin-top:4px;font-weight:500}
+
+/* Progress */
+.prog-card{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:var(--r2);padding:18px;margin-bottom:16px}
+.prog-hdr{display:flex;justify-content:space-between;margin-bottom:12px}
+.prog-hdr span{font-weight:700;font-size:14px;color:var(--text)}
+.prog-pct{color:var(--gold)!important}
+.prog-track{height:8px;background:rgba(255,255,255,0.07);border-radius:8px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--green),#86EFAC);border-radius:8px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.prog-sub{color:var(--text2);font-size:12px;margin-top:10px;text-align:center;font-weight:500}
+
+/* Play btn */
+.play-btn{background:linear-gradient(135deg,#F5C518,#F59E0B);border:none;border-radius:var(--r2);padding:0;width:100%;cursor:pointer;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(245,197,24,0.3)}
+.play-btn-inner{padding:20px;display:flex;align-items:center;justify-content:center;gap:12px}
+.play-btn-inner span{font-size:20px;font-weight:900;color:#0B0E1A}
+.play-btn small{display:block;font-size:13px;color:rgba(11,14,26,0.65);margin-top:2px;font-weight:600}
+.play-btn:active{transform:scale(0.98);box-shadow:0 4px 12px rgba(245,197,24,0.2)}
+
+.map-btn{background:var(--card);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r);padding:16px;width:100%;color:var(--text);font-size:15px;font-weight:700;cursor:pointer;margin-bottom:24px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Tajawal',sans-serif}
+.map-btn:active{background:var(--card2)}
+
+.section-lbl{font-weight:800;font-size:14px;color:var(--text);margin-bottom:12px}
+.cats-wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.cat-chip{background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:50px;padding:6px 14px;font-size:12px;color:var(--text2);font-weight:600;font-family:'Tajawal',sans-serif}
+
+/* ===================== LEVEL MAP ===================== */
+#levelmap{background:var(--bg)}
+.lm-top{display:flex;align-items:center;gap:12px;padding:52px 18px 16px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.lm-title{flex:1;font-size:18px;font-weight:800;color:var(--gold);text-align:center}
+.ch-tabs{display:flex;gap:8px;padding:14px 18px;overflow-x:auto;scrollbar-width:none}
+.ch-tabs::-webkit-scrollbar{display:none}
+.ch-tab{flex-shrink:0;background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:50px;padding:8px 18px;color:var(--text2);font-size:13px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .2s;display:flex;align-items:center;gap:6px}
+.ch-tab.active{background:var(--gold);color:#0B0E1A;border-color:transparent}
+.ch-info{padding:0 18px 8px;display:flex;justify-content:space-between;align-items:center}
+.ch-info-txt{color:var(--text2);font-size:12px;font-weight:600}
+.ch-prog-track{height:3px;background:rgba(255,255,255,0.07);margin:0 18px 14px;border-radius:4px;overflow:hidden}
+.ch-prog-bar{height:100%;background:var(--gold);border-radius:4px;transition:width .4s}
+.lm-grid-wrap{flex:1;overflow-y:auto;padding:0 18px 30px}
+.lm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lm-cell{aspect-ratio:1;border-radius:14px;background:var(--card);border:1.5px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;font-weight:800;color:var(--text2);position:relative;transition:transform .1s}
+.lm-cell:active{transform:scale(0.9)}
+.lm-cell.done{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.35);color:var(--green)}
+.lm-cell.current{border-color:var(--gold);border-width:2px;background:rgba(245,197,24,0.1);color:var(--gold)}
+.lm-cell.locked{opacity:0.35;cursor:not-allowed}
+.curr-dot{position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* ===================== GAME ===================== */
+#game{background:linear-gradient(180deg,#0F1327 0%,var(--bg) 100%)}
+.g-top{display:flex;align-items:center;justify-content:space-between;padding:52px 16px 10px}
+.g-level-info{text-align:center}
+.g-level-num{font-size:15px;font-weight:800;color:var(--text)}
+.g-cat-badge{display:inline-block;padding:3px 12px;border-radius:50px;font-size:11px;font-weight:700;margin-top:4px}
+.g-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.hint-btn{background:var(--card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hint-btn:active{background:var(--card2)}
+.g-coins-badge{background:var(--card);border:1px solid rgba(245,197,24,0.2);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--gold)}
+
+.lives-row{display:flex;justify-content:center;gap:6px;padding:4px 0}
+.q-text{text-align:center;color:var(--text2);font-size:13px;padding:4px 20px;font-weight:600}
+
+/* Emoji Cards */
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px}
+.pic-card{border-radius:20px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;aspect-ratio:1.2}
+.pic-card-bg{position:absolute;inset:0;opacity:0.15}
+.pic-card-circle{width:75%;height:75%;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.pic-emoji{font-size:62px;line-height:1;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3))}
+
+/* Answer boxes */
+.ans-row{display:flex;justify-content:center;gap:7px;padding:8px 16px;flex-wrap:wrap}
+.ans-box{width:46px;height:52px;border-radius:12px;background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;transition:all .2s}
+.ans-box.filled{background:rgba(245,197,24,0.1);border-color:rgba(245,197,24,0.5);color:var(--gold2)}
+.ans-box.revealed{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.4);color:var(--green)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.shaking{animation:shake .45s ease}
+
+.hint-lbl{text-align:center;color:var(--text2);font-size:12px;padding:0 20px;font-weight:500;min-height:16px}
+
+/* Keyboard */
+.kb-wrap{margin-top:auto;padding:6px 14px 24px}
+.kb-row{display:flex;justify-content:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.key{width:46px;height:50px;background:#FFFFFF;border-radius:12px;border:none;font-size:19px;font-weight:800;color:#1A1D3A;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,0.25),0 6px 12px rgba(0,0,0,0.2);transition:transform .08s,box-shadow .08s;font-family:'Tajawal',sans-serif;position:relative;top:0}
+.key:active,.key.pressed{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,0.25),0 2px 4px rgba(0,0,0,0.2)}
+.key.used{background:#1F2440;color:#3a4060;box-shadow:0 2px 0 rgba(0,0,0,0.2);cursor:not-allowed}
+.key.removed{background:#1a1220;color:#2a1a2a;cursor:not-allowed;box-shadow:none}
+.key-del{width:52px;height:50px;background:var(--red);border-radius:12px;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,0.25),0 6px 12px rgba(0,0,0,0.2);transition:transform .08s,box-shadow .08s}
+.key-del:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,0.25)}
+
+/* ===================== MODALS ===================== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.overlay.center{align-items:center;padding:20px}
+.overlay.show{display:flex}
+.modal-sheet{background:var(--card);border-radius:28px 28px 0 0;padding:28px 22px 36px;width:100%;max-width:480px}
+.modal-box{background:var(--card);border-radius:28px;padding:32px 24px;width:100%;max-width:420px;text-align:center;position:relative;overflow:hidden}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),#86EFAC)}
+
+/* Hint Sheet */
+.sheet-title{font-size:18px;font-weight:800;color:var(--gold);text-align:center;margin-bottom:20px}
+.hint-opt{display:flex;align-items:center;background:var(--bg2);border-radius:16px;padding:16px;margin-bottom:10px;cursor:pointer;gap:14px;border:1px solid rgba(255,255,255,0.05);width:100%;font-family:'Tajawal',sans-serif;text-align:right;transition:background .15s}
+.hint-opt:active{background:#0d1020}
+.hint-opt-icon-wrap{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hint-opt-label{flex:1;color:var(--text);font-size:15px;font-weight:700}
+.hint-opt-desc{color:var(--text2);font-size:11px;font-weight:500;margin-top:2px}
+.hint-cost-pill{background:rgba(245,197,24,0.15);border:1px solid rgba(245,197,24,0.3);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:5px;color:var(--gold);font-size:13px;font-weight:800;white-space:nowrap}
+.cancel-btn{background:rgba(255,255,255,0.05);border:none;border-radius:14px;padding:14px;width:100%;color:var(--text2);font-size:15px;font-weight:700;cursor:pointer;margin-top:6px;font-family:'Tajawal',sans-serif}
+
+/* Win Modal */
+@keyframes popIn{0%{transform:scale(.4) translateY(40px);opacity:0}70%{transform:scale(1.05) translateY(-4px)}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(-120px) rotate(360deg);opacity:0}}
+.win-modal-box{animation:popIn .5s cubic-bezier(0.34,1.56,0.64,1) forwards}
+.win-icon{width:80px;height:80px;background:linear-gradient(135deg,#F5C518,#F59E0B);border-radius:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(245,197,24,0.35)}
+.win-title{font-size:28px;font-weight:900;color:var(--gold);margin-bottom:8px}
+.win-word{font-size:26px;font-weight:900;color:var(--text);letter-spacing:5px;margin-bottom:10px;direction:rtl}
+.win-coins-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.25);border-radius:50px;padding:8px 20px;margin-bottom:14px}
+.win-coins-badge span{font-size:16px;font-weight:800;color:var(--gold)}
+.stars-row{display:flex;justify-content:center;gap:8px;margin-bottom:20px}
+.star-wrap{transition:transform .3s}
+@keyframes starPop{0%{transform:scale(0)}80%{transform:scale(1.3)}100%{transform:scale(1)}}
+.star-anim{animation:starPop .4s cubic-bezier(0.34,1.56,0.64,1) forwards}
+.btn-primary{background:linear-gradient(135deg,var(--gold),#F59E0B);border:none;border-radius:16px;padding:18px;width:100%;color:#0B0E1A;font-size:18px;font-weight:900;cursor:pointer;margin-bottom:10px;font-family:'Tajawal',sans-serif;transition:transform .1s}
+.btn-primary:active{transform:scale(0.97)}
+.btn-secondary{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px;width:100%;color:var(--text2);font-size:15px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif}
+
+/* Fail Modal */
+.fail-icon{width:80px;height:80px;background:linear-gradient(135deg,#EF4444,#DC2626);border-radius:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(239,68,68,0.35)}
+.fail-title{font-size:26px;font-weight:900;color:var(--red);margin-bottom:8px}
+.fail-sub{color:var(--text2);font-size:14px;margin-bottom:20px;font-weight:500;line-height:1.5}
+.modal-box.fail::before{background:linear-gradient(90deg,var(--red),#F87171)}
+
+/* Settings */
+#settings{background:var(--bg);overflow-y:auto}
+.s-top{padding:52px 18px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.s-title{flex:1;font-size:18px;font-weight:800;color:var(--gold);text-align:center}
+.s-section{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:var(--r2);margin:16px;overflow:hidden}
+.s-section-title{font-size:13px;font-weight:700;color:var(--text2);padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.06);text-transform:uppercase;letter-spacing:.5px}
+.s-row{display:flex;align-items:center;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,0.05);gap:14px}
+.s-row:last-child{border-bottom:none}
+.s-row-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.s-row-label{flex:1;font-size:15px;font-weight:600;color:var(--text)}
+.s-row-val{font-size:15px;font-weight:800;color:var(--gold)}
+.toggle{width:52px;height:30px;border-radius:15px;border:none;cursor:pointer;position:relative;transition:background .3s;flex-shrink:0}
+.toggle.on{background:var(--green)}
+.toggle.off{background:rgba(255,255,255,0.12)}
+.toggle::after{content:'';position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .3s;box-shadow:0 2px 4px rgba(0,0,0,0.3)}
+.toggle.on::after{left:25px}
+.toggle.off::after{left:3px}
+.reset-btn{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);border-radius:16px;padding:16px;margin:16px;width:calc(100% - 32px);color:var(--red);font-size:16px;font-weight:800;cursor:pointer;font-family:'Tajawal',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+.s-footer{text-align:center;padding:10px 18px 40px;color:var(--text3);font-size:12px;font-weight:500}
+
+/* CONFETTI */
+.confetti-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;opacity:0}
+</style>
+</head>
+<body>
+
+<!-- ====== HOME ====== -->
+<div id="home" class="screen active">
+  <div class="home-top">
+    <div class="icon-btn" onclick="goSettings()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8892B0" stroke-width="2.5" stroke-linecap="round">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </div>
+    <div class="top-coins">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#F5C518"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.85 0 .53-.39 1.37-2.1 1.37-1.6 0-2.23-.72-2.32-1.64H8.04c.1 1.7 1.36 2.66 2.86 2.97V19h2.34v-1.67c1.52-.29 2.72-1.16 2.73-2.77-.01-2.2-1.9-2.96-3.66-3.42z"/></svg>
+      <span id="h-coins">100</span>
+    </div>
+  </div>
+  <div class="home-scroll">
+    <div class="hero">
+      <div class="hero-icon">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+          <rect x="4" y="4" width="18" height="18" rx="4" fill="#6366F1"/>
+          <rect x="26" y="4" width="18" height="18" rx="4" fill="#8B5CF6"/>
+          <rect x="4" y="26" width="18" height="18" rx="4" fill="#3B82F6"/>
+          <rect x="26" y="26" width="18" height="18" rx="4" fill="#F5C518"/>
+          <rect x="16" y="16" width="16" height="16" rx="3" fill="white" opacity="0.9"/>
+          <text x="24" y="28" font-family="Arial" font-size="11" font-weight="900" fill="#1A1D3A" text-anchor="middle">؟</text>
+        </svg>
+      </div>
+      <h1>صور وكلمات</h1>
+      <p>اكتشف الكلمة من الصور الأربع</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card red">
+        <div class="stat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#EF4444"/></svg>
+        </div>
+        <span class="stat-val" id="h-lives">5</span>
+        <div class="stat-lbl">حيوات</div>
+      </div>
+      <div class="stat-card" style="--accent:#F97316">
+        <div class="stat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24"><path d="M13.5 .67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z" fill="#F97316"/></svg>
+        </div>
+        <span class="stat-val" id="h-streak">0</span>
+        <div class="stat-lbl">يوم متواصل</div>
+      </div>
+      <div class="stat-card" style="--accent:#EAB308">
+        <div class="stat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#EAB308"/></svg>
+        </div>
+        <span class="stat-val" id="h-stars">0</span>
+        <div class="stat-lbl">نجوم</div>
+      </div>
+    </div>
+
+    <div class="prog-card">
+      <div class="prog-hdr"><span>التقدم العام</span><span class="prog-pct" id="h-pct">0%</span></div>
+      <div class="prog-track"><div class="prog-fill" id="h-bar" style="width:0%"></div></div>
+      <div class="prog-sub" id="h-sub">0 / 472 مستوى مكتمل</div>
+    </div>
+
+    <button class="play-btn" onclick="startCurrentLevel()">
+      <div class="play-btn-inner">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#0B0E1A"><path d="M8 5v14l11-7z"/></svg>
+        <div>
+          <span>العب الآن</span>
+          <small id="h-lvl-lbl">المستوى 1</small>
+        </div>
+      </div>
+    </button>
+
+    <button class="map-btn" onclick="showScreen('levelmap')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8892B0" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      خريطة المستويات
+    </button>
+
+    <div class="section-lbl">الفئات المتاحة</div>
+    <div class="cats-wrap" id="cats-wrap"></div>
+  </div>
+</div>
+
+<!-- ====== LEVEL MAP ====== -->
+<div id="levelmap" class="screen">
+  <div class="lm-top">
+    <div class="icon-btn" onclick="showScreen('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8892B0" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <div class="lm-title">خريطة المستويات</div>
+    <div style="width:44px"></div>
+  </div>
+  <div class="ch-tabs" id="ch-tabs"></div>
+  <div class="ch-info"><span class="ch-info-txt" id="ch-info-txt"></span><span class="ch-info-txt" id="ch-pct-txt" style="color:var(--gold)"></span></div>
+  <div class="ch-prog-track"><div class="ch-prog-bar" id="ch-prog-bar" style="width:0%"></div></div>
+  <div class="lm-grid-wrap"><div class="lm-grid" id="lm-grid"></div></div>
+</div>
+
+<!-- ====== GAME ====== -->
+<div id="game" class="screen">
+  <div class="g-top">
+    <div class="icon-btn" onclick="showScreen('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8892B0" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <div class="g-level-info">
+      <div class="g-level-num" id="g-lvl-num">المستوى 1</div>
+      <span class="g-cat-badge" id="g-cat-badge">—</span>
+    </div>
+    <div class="g-right">
+      <div class="hint-btn" onclick="openHints()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8892B0" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      </div>
+      <div class="g-coins-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5C518"><circle cx="12" cy="12" r="10"/><text x="12" y="16" font-size="10" font-weight="900" fill="#0B0E1A" text-anchor="middle" font-family="Arial">$</text></svg>
+        <span id="g-coins-val">100</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lives-row" id="g-lives"></div>
+  <div class="q-text">ما الكلمة المشتركة بين الصور؟</div>
+  <div class="cards-grid" id="g-cards"></div>
+  <div class="ans-row" id="g-ans-row"></div>
+  <div class="hint-lbl" id="g-hint-lbl"></div>
+  <div class="kb-wrap">
+    <div class="kb-row" id="kb-row1"></div>
+    <div class="kb-row" id="kb-row2"></div>
+  </div>
+</div>
+
+<!-- ====== SETTINGS ====== -->
+<div id="settings" class="screen">
+  <div class="s-top">
+    <div class="icon-btn" onclick="showScreen('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8892B0" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <div class="s-title">الإعدادات</div>
+    <div style="width:44px"></div>
+  </div>
+  <div class="s-section">
+    <div class="s-section-title">إعدادات اللعبة</div>
+    <div class="s-row">
+      <div class="s-row-icon" style="background:rgba(59,130,246,0.15)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#3B82F6"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </div>
+      <span class="s-row-label">الأصوات</span>
+      <button class="toggle on" id="t-sound" onclick="toggleSetting('sound')"></button>
+    </div>
+    <div class="s-row">
+      <div class="s-row-icon" style="background:rgba(139,92,246,0.15)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#8B5CF6"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+      </div>
+      <span class="s-row-label">الاهتزاز</span>
+      <button class="toggle on" id="t-haptic" onclick="toggleSetting('haptics')"></button>
+    </div>
+  </div>
+  <div class="s-section">
+    <div class="s-section-title">إحصائياتك</div>
+    <div class="s-row">
+      <div class="s-row-icon" style="background:rgba(245,197,24,0.15)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#F5C518"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+      </div>
+      <span class="s-row-label">المستويات المكتملة</span>
+      <span class="s-row-val" id="s-completed">0</span>
+    </div>
+    <div class="s-row">
+      <div class="s-row-icon" style="background:rgba(234,179,8,0.15)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#EAB308"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </div>
+      <span class="s-row-label">النجوم</span>
+      <span class="s-row-val" id="s-stars">0</span>
+    </div>
+    <div class="s-row">
+      <div class="s-row-icon" style="background:rgba(245,197,24,0.15)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#F5C518"><circle cx="12" cy="12" r="10"/></svg>
+      </div>
+      <span class="s-row-label">العملات</span>
+      <span class="s-row-val" id="s-coins">100</span>
+    </div>
+    <div class="s-row">
+      <div class="s-row-icon" style="background:rgba(249,115,22,0.15)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#F97316"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
+      </div>
+      <span class="s-row-label">أطول سلسلة</span>
+      <span class="s-row-val" id="s-streak">0 يوم</span>
+    </div>
+  </div>
+  <div class="s-section" style="margin-bottom:0">
+    <div class="s-section-title">خطر</div>
+    <button class="reset-btn" onclick="resetGame()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#EF4444"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+      إعادة تعيين اللعبة
+    </button>
+  </div>
+  <div class="s-footer">صور وكلمات — الإصدار 1.0<br>472 مستوى · 5 درجات صعوبة</div>
+</div>
+
+<!-- HINT MODAL -->
+<div class="overlay" id="hint-overlay" onclick="closeHints(event)">
+  <div class="modal-sheet">
+    <div class="sheet-title">اختر تلميحاً</div>
+    <button class="hint-opt" onclick="doHint('letter')">
+      <div class="hint-opt-icon-wrap" style="background:rgba(59,130,246,0.15)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#3B82F6"><path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z"/></svg>
+      </div>
+      <div style="flex:1;text-align:right">
+        <div class="hint-opt-label">اكشف حرفاً</div>
+        <div class="hint-opt-desc">تكشف حرف واحد من الكلمة</div>
+      </div>
+      <div class="hint-cost-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#F5C518"><circle cx="12" cy="12" r="10"/></svg>
+        50
+      </div>
+    </button>
+    <button class="hint-opt" onclick="doHint('remove')">
+      <div class="hint-opt-icon-wrap" style="background:rgba(249,115,22,0.15)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#F97316"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zm2.46-7.12l1.41-1.41L12 12.59l2.12-2.12 1.41 1.41L13.41 14l2.12 2.12-1.41 1.41L12 15.41l-2.12 2.12-1.41-1.41L10.59 14l-2.13-2.12zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+      </div>
+      <div style="flex:1;text-align:right">
+        <div class="hint-opt-label">احذف الحروف الخاطئة</div>
+        <div class="hint-opt-desc">تزيل الحروف غير الموجودة في الكلمة</div>
+      </div>
+      <div class="hint-cost-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#F5C518"><circle cx="12" cy="12" r="10"/></svg>
+        75
+      </div>
+    </button>
+    <button class="hint-opt" onclick="doHint('word')">
+      <div class="hint-opt-icon-wrap" style="background:rgba(34,197,94,0.15)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#22C55E"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+      </div>
+      <div style="flex:1;text-align:right">
+        <div class="hint-opt-label">اكشف الكلمة كاملة</div>
+        <div class="hint-opt-desc">تكمل الكلمة تلقائياً</div>
+      </div>
+      <div class="hint-cost-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#F5C518"><circle cx="12" cy="12" r="10"/></svg>
+        150
+      </div>
+    </button>
+    <button class="cancel-btn" onclick="closeHints()">إلغاء</button>
+  </div>
+</div>
+
+<!-- WIN MODAL -->
+<div class="overlay center" id="win-overlay">
+  <div class="modal-box win-modal-box" id="win-box">
+    <div class="confetti-wrap" id="confetti"></div>
+    <div class="win-icon">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="#0B0E1A"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+    </div>
+    <div class="win-title">أحسنت! 🎉</div>
+    <div class="win-word" id="win-word-txt"></div>
+    <div class="win-coins-badge">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#F5C518"><circle cx="12" cy="12" r="10"/></svg>
+      <span id="win-coins-txt"></span>
+    </div>
+    <div class="stars-row" id="win-stars"></div>
+    <button class="btn-primary" id="win-next-btn" onclick="goNext()"></button>
+    <button class="btn-secondary" onclick="closeModal('win-overlay');showScreen('home')">الصفحة الرئيسية</button>
+  </div>
+</div>
+
+<!-- FAIL MODAL -->
+<div class="overlay center" id="fail-overlay">
+  <div class="modal-box fail">
+    <div class="fail-icon">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="white"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" opacity=".3"/><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </div>
+    <div class="fail-title">نفدت الحيوات!</div>
+    <div class="fail-sub">انتظر 30 دقيقة لاستعادة حياة جديدة، أو استخدم عملاتك</div>
+    <button class="btn-primary" onclick="closeModal('fail-overlay');showScreen('home')">العودة للرئيسية</button>
+  </div>
+</div>
+
+<script>
+const LEVELS=[{"id":1,"word":"قط","emojis":["🐱","😺","🐾","🏠"],"difficulty":1,"category":"حيوانات","hint":"حيوان أليف يموء"},{"id":2,"word":"كلب","emojis":["🐶","🦴","🐾","🏡"],"difficulty":1,"category":"حيوانات","hint":"اوفى الحيوانات الاليفة"},{"id":3,"word":"اسد","emojis":["🦁","🌿","👑","🐾"],"difficulty":1,"category":"حيوانات","hint":"ملك الغابة"},{"id":4,"word":"نمر","emojis":["🐯","🌿","🔥","🐾"],"difficulty":1,"category":"حيوانات","hint":"من اسرع الحيوانات المفترسة"},{"id":5,"word":"فيل","emojis":["🐘","🌿","🏕","🌍"],"difficulty":1,"category":"حيوانات","hint":"اكبر حيوان بري"},{"id":6,"word":"حصان","emojis":["🐴","🏇","🌿","🎠"],"difficulty":1,"category":"حيوانات","hint":"يستخدم في الفروسية"},{"id":7,"word":"بقرة","emojis":["🐄","🥛","🌿","🐮"],"difficulty":1,"category":"حيوانات","hint":"تعطينا الحليب"},{"id":8,"word":"دجاج","emojis":["🐔","🥚","🌿","🍗"],"difficulty":1,"category":"حيوانات","hint":"طائر مالوف في المزارع"},{"id":9,"word":"ارنب","emojis":["🐰","🥕","🌿","🐾"],"difficulty":1,"category":"حيوانات","hint":"يحب الجزر وله اذان طويلة"},{"id":10,"word":"سمكة","emojis":["🐟","🌊","💧","🐠"],"difficulty":1,"category":"حيوانات","hint":"تعيش في الماء وتسبح"},{"id":11,"word":"طائر","emojis":["🐦","🌿","🌸","🌲"],"difficulty":1,"category":"حيوانات","hint":"يطير في السماء ويغرد"},{"id":12,"word":"قرد","emojis":["🐵","🌴","🍌","🌿"],"difficulty":1,"category":"حيوانات","hint":"يحب الموز ويتسلق الاشجار"},{"id":13,"word":"دب","emojis":["🐻","🍯","🌿","🏕"],"difficulty":1,"category":"حيوانات","hint":"يحب العسل ويسكن الغابة"},{"id":14,"word":"ثعلب","emojis":["🦊","🌿","🐾","🌙"],"difficulty":1,"category":"حيوانات","hint":"ذكي وماكر ذو ذيل كثيف"},{"id":15,"word":"ذئب","emojis":["🐺","🌙","🌿","🐾"],"difficulty":1,"category":"حيوانات","hint":"يعيش في القطيع"},{"id":16,"word":"زرافة","emojis":["🦒","🌿","🏕","🌍"],"difficulty":1,"category":"حيوانات","hint":"اطول حيوان على الارض"},{"id":17,"word":"بطة","emojis":["🦆","💧","🌿","🏊"],"difficulty":1,"category":"حيوانات","hint":"طائر يسبح في الماء"},{"id":18,"word":"غنم","emojis":["🐑","🌿","🧶","🌾"],"difficulty":1,"category":"حيوانات","hint":"يعطينا الصوف واللحم"},{"id":19,"word":"جمل","emojis":["🐪","🏜","☀","🌵"],"difficulty":1,"category":"حيوانات","hint":"سفينة الصحراء"},{"id":20,"word":"ضفدع","emojis":["🐸","💧","🌿","🌿"],"difficulty":1,"category":"حيوانات","hint":"ينط ويعيش قرب الماء"},{"id":21,"word":"فراشة","emojis":["🦋","🌸","🌿","🌺"],"difficulty":1,"category":"حيوانات","hint":"حشرة جميلة ذات اجنحة ملونة"},{"id":22,"word":"نحلة","emojis":["🐝","🌸","🍯","🌺"],"difficulty":1,"category":"حيوانات","hint":"تصنع العسل"},{"id":23,"word":"ثعبان","emojis":["🐍","🌿","🌺","🐾"],"difficulty":1,"category":"حيوانات","hint":"زاحف بلا ارجل"},{"id":24,"word":"سلحفاة","emojis":["🐢","💧","🌿","🐾"],"difficulty":1,"category":"حيوانات","hint":"تحمل بيتها على ظهرها"},{"id":25,"word":"تمساح","emojis":["🐊","💧","🌿","🦷"],"difficulty":1,"category":"حيوانات","hint":"زاحف ضخم باسنان حادة"},{"id":26,"word":"دلفين","emojis":["🐬","🌊","💧","🎪"],"difficulty":1,"category":"حيوانات","hint":"ذكي ويقفز فوق الماء"},{"id":27,"word":"حوت","emojis":["🐋","🌊","💧","🌊"],"difficulty":1,"category":"حيوانات","hint":"اضخم كائن حي في العالم"},{"id":28,"word":"قرش","emojis":["🦈","🌊","💧","🐟"],"difficulty":1,"category":"حيوانات","hint":"سمكة ضارية في البحار"},{"id":29,"word":"نسر","emojis":["🦅","⛰","🌿","🌬"],"difficulty":1,"category":"حيوانات","hint":"ملك الطيور يحلق عاليا"},{"id":30,"word":"ببغاء","emojis":["🦜","🌴","🌿","🌺"],"difficulty":1,"category":"حيوانات","hint":"يقلد الاصوات ويتكلم"},{"id":31,"word":"بطريق","emojis":["🐧","❄","🌊","🌨"],"difficulty":1,"category":"حيوانات","hint":"طائر لا يطير يعيش في البرد"},{"id":32,"word":"كنغر","emojis":["🦘","🌿","🌏","🏕"],"difficulty":1,"category":"حيوانات","hint":"يحمل صغيره في جيبه"},{"id":33,"word":"فهد","emojis":["🐆","🌿","🏃","🌍"],"difficulty":1,"category":"حيوانات","hint":"اسرع حيوان على وجه الارض"},{"id":34,"word":"طاووس","emojis":["🦚","🌿","🌺","🌈"],"difficulty":1,"category":"حيوانات","hint":"يفرد ذيله كاجمل مروحة"},{"id":35,"word":"بومة","emojis":["🦉","🌙","🌿","🌳"],"difficulty":1,"category":"حيوانات","hint":"طائر حكيم ينشط ليلا"},{"id":36,"word":"تفاحة","emojis":["🍎","🌳","🍏","🥧"],"difficulty":1,"category":"فواكه","hint":"فاكهة حمراء او خضراء"},{"id":37,"word":"موز","emojis":["🍌","🌴","🌿","🐒"],"difficulty":1,"category":"فواكه","hint":"اصفر اللون ومنحني الشكل"},{"id":38,"word":"برتقال","emojis":["🍊","🌳","🌞","💧"],"difficulty":1,"category":"فواكه","hint":"فاكهة برتقالية عصيرها لذيذ"},{"id":39,"word":"عنب","emojis":["🍇","🌿","🍷","🌾"],"difficulty":1,"category":"فواكه","hint":"حبات صغيرة تنمو في عناقيد"},{"id":40,"word":"فراولة","emojis":["🍓","🌿","🌸","🍰"],"difficulty":1,"category":"فواكه","hint":"فاكهة حمراء صغيرة حلوة"},{"id":41,"word":"بطيخ","emojis":["🍉","🌞","💧","🏖"],"difficulty":1,"category":"فواكه","hint":"فاكهة كبيرة خضراء"},{"id":42,"word":"مانجو","emojis":["🥭","🌴","🌞","🌿"],"difficulty":1,"category":"فواكه","hint":"ملك الفاكهة في المناطق الحارة"},{"id":43,"word":"كرز","emojis":["🍒","🌸","🌳","🍰"],"difficulty":1,"category":"فواكه","hint":"حبات صغيرة حمراء حلوة"},{"id":44,"word":"ليمون","emojis":["🍋","💛","🌿","🥤"],"difficulty":1,"category":"فواكه","hint":"فاكهة صفراء حامضة"},{"id":45,"word":"اناناس","emojis":["🍍","🌴","🌞","🌿"],"difficulty":1,"category":"فواكه","hint":"فاكهة استوائية شوكية"},{"id":46,"word":"يد","emojis":["👋","🖐","✋","🤚"],"difficulty":1,"category":"جسم","hint":"نمسك بها الاشياء"},{"id":47,"word":"رجل","emojis":["🦵","🏃","🦶","👢"],"difficulty":1,"category":"جسم","hint":"نمشي بها"},{"id":48,"word":"عين","emojis":["👁","👀","🌟","🔍"],"difficulty":1,"category":"جسم","hint":"نرى بها العالم"},{"id":49,"word":"اذن","emojis":["👂","🎵","🔊","🎶"],"difficulty":1,"category":"جسم","hint":"نسمع بها الاصوات"},{"id":50,"word":"انف","emojis":["👃","🌸","🌿","💨"],"difficulty":1,"category":"جسم","hint":"نشم به الروائح"},{"id":51,"word":"فم","emojis":["👄","💬","🦷","🍎"],"difficulty":1,"category":"جسم","hint":"ناكل ونتكلم به"},{"id":52,"word":"راس","emojis":["🤔","💭","🧠","👑"],"difficulty":1,"category":"جسم","hint":"اعلى جزء في الجسم"},{"id":53,"word":"قلب","emojis":["❤","💓","🏥","💕"],"difficulty":1,"category":"جسم","hint":"يضخ الدم في الجسم"},{"id":54,"word":"دماغ","emojis":["🧠","💭","🔬","🏥"],"difficulty":1,"category":"جسم","hint":"مركز التفكير في الجسم"},{"id":55,"word":"شعر","emojis":["💇","🌊","🌸","✂"],"difficulty":1,"category":"جسم","hint":"ينمو فوق الراس"},{"id":56,"word":"احمر","emojis":["❤","🌹","🍎","🔴"],"difficulty":1,"category":"الوان","hint":"لون الدم والورود"},{"id":57,"word":"ازرق","emojis":["🌊","💙","🌀","🔵"],"difficulty":1,"category":"الوان","hint":"لون السماء والبحر"},{"id":58,"word":"اخضر","emojis":["🌿","💚","🌱","🍃"],"difficulty":1,"category":"الوان","hint":"لون الاشجار والطبيعة"},{"id":59,"word":"اصفر","emojis":["☀","💛","🌟","🍋"],"difficulty":1,"category":"الوان","hint":"لون الشمس والذهب"},{"id":60,"word":"ابيض","emojis":["☁","🕊","⬜","❄"],"difficulty":1,"category":"الوان","hint":"لون الثلج والنقاء"},{"id":61,"word":"اسود","emojis":["🌑","🖤","🎱","⬛"],"difficulty":1,"category":"الوان","hint":"لون الليل والفحم"},{"id":62,"word":"وردي","emojis":["🌸","💗","🌺","💕"],"difficulty":1,"category":"الوان","hint":"لون الورود الجميل"},{"id":63,"word":"بني","emojis":["🌰","☕","🐻","🍂"],"difficulty":1,"category":"الوان","hint":"لون التراب والخشب"},{"id":64,"word":"رمادي","emojis":["☁","🐘","🌫","⬜"],"difficulty":1,"category":"الوان","hint":"لون بين الابيض والاسود"},{"id":65,"word":"بنفسجي","emojis":["💜","🌸","🍇","🫐"],"difficulty":1,"category":"الوان","hint":"لون العنب والبنفسج"},{"id":66,"word":"ام","emojis":["👩","❤","🏠","👶"],"difficulty":1,"category":"عائلة","hint":"احن انسان في الوجود"},{"id":67,"word":"اب","emojis":["👨","🏠","❤","👶"],"difficulty":1,"category":"عائلة","hint":"رب الاسرة وعمودها"},{"id":68,"word":"اخ","emojis":["👦","🏠","❤","👨"],"difficulty":1,"category":"عائلة","hint":"ابن نفس الابوين"},{"id":69,"word":"اخت","emojis":["👧","🏠","❤","💕"],"difficulty":1,"category":"عائلة","hint":"بنت نفس الابوين"},{"id":70,"word":"جد","emojis":["👴","🏠","❤","📚"],"difficulty":1,"category":"عائلة","hint":"اب الاب او الام"},{"id":71,"word":"جدة","emojis":["👵","🏠","❤","🍪"],"difficulty":1,"category":"عائلة","hint":"ام الاب او الام"},{"id":72,"word":"طفل","emojis":["👶","🏠","💕","🍼"],"difficulty":1,"category":"عائلة","hint":"صغير السن"},{"id":73,"word":"بنت","emojis":["👧","❤","🏠","💕"],"difficulty":1,"category":"عائلة","hint":"انثى صغيرة السن"},{"id":74,"word":"ابن","emojis":["👦","❤","🏠","👨"],"difficulty":1,"category":"عائلة","hint":"الولد في العائلة"},{"id":75,"word":"عائلة","emojis":["👨‍👩‍👧‍👦","🏠","❤","🌟"],"difficulty":1,"category":"عائلة","hint":"اقرب الناس اليك"},{"id":76,"word":"شمس","emojis":["☀","🌞","🌅","🌄"],"difficulty":1,"category":"طبيعة","hint":"نجم مضيء في كبد السماء"},{"id":77,"word":"قمر","emojis":["🌙","🌛","🌜","🌑"],"difficulty":1,"category":"طبيعة","hint":"يضيء الليل ويغير شكله"},{"id":78,"word":"نجمة","emojis":["⭐","🌟","✨","💫"],"difficulty":1,"category":"طبيعة","hint":"تتلالا في سماء الليل"},{"id":79,"word":"مطر","emojis":["🌧","💧","☔","🌊"],"difficulty":1,"category":"طبيعة","hint":"قطرات ماء تنزل من السماء"},{"id":80,"word":"ثلج","emojis":["❄","☃","🌨","⬜"],"difficulty":1,"category":"طبيعة","hint":"يتساقط في الشتاء البارد"},{"id":81,"word":"ريح","emojis":["💨","🌬","🌿","🌀"],"difficulty":1,"category":"طبيعة","hint":"هواء يتحرك بسرعة"},{"id":82,"word":"نار","emojis":["🔥","🕯","♨","🏕"],"difficulty":1,"category":"طبيعة","hint":"تضيء وتدفئ وتحرق"},{"id":83,"word":"ماء","emojis":["💧","🌊","🚿","🏊"],"difficulty":1,"category":"طبيعة","hint":"اساس الحياة"},{"id":84,"word":"جبل","emojis":["⛰","🏔","🌿","💨"],"difficulty":1,"category":"طبيعة","hint":"تل ضخم شاهق الارتفاع"},{"id":85,"word":"بحر","emojis":["🌊","🏖","🚢","⛵"],"difficulty":1,"category":"طبيعة","hint":"مسطح مائي شاسع ومالح"},{"id":86,"word":"خبز","emojis":["🍞","🌾","🏠","🔥"],"difficulty":1,"category":"طعام","hint":"غذاء اساسي من الدقيق"},{"id":87,"word":"رز","emojis":["🍚","🥘","🌾","🍽"],"difficulty":1,"category":"طعام","hint":"حبوب بيضاء تطبخ"},{"id":88,"word":"لحم","emojis":["🥩","🔥","🍖","🍽"],"difficulty":1,"category":"طعام","hint":"ياخذ من الحيوانات"},{"id":89,"word":"بيض","emojis":["🥚","🍳","🐔","🍽"],"difficulty":1,"category":"طعام","hint":"ياتي من الدجاج والطيور"},{"id":90,"word":"حليب","emojis":["🥛","🐄","💧","🍼"],"difficulty":1,"category":"طعام","hint":"سائل ابيض غذائي"},{"id":91,"word":"جبن","emojis":["🧀","🍽","🐄","🍕"],"difficulty":1,"category":"طعام","hint":"مشتق من الحليب"},{"id":92,"word":"عسل","emojis":["🍯","🐝","🌸","💛"],"difficulty":1,"category":"طعام","hint":"سائل حلو تصنعه النحل"},{"id":93,"word":"شاي","emojis":["🍵","☕","🌿","💧"],"difficulty":1,"category":"طعام","hint":"مشروب دافئ من الاعشاب"},{"id":94,"word":"قهوة","emojis":["☕","🌰","🔥","💧"],"difficulty":1,"category":"طعام","hint":"مشروب بن اسمر اللون"},{"id":95,"word":"عصير","emojis":["🥤","🍊","💧","🌿"],"difficulty":1,"category":"طعام","hint":"مشروب من الفواكه"},{"id":96,"word":"بيت","emojis":["🏠","🌿","🏡","💕"],"difficulty":1,"category":"اماكن","hint":"مكان نسكن فيه"},{"id":97,"word":"مسجد","emojis":["🕌","🌙","⭐","🙏"],"difficulty":1,"category":"اماكن","hint":"بيت الله نصلي فيه"},{"id":98,"word":"مستشفى","emojis":["🏥","💊","❤","🩺"],"difficulty":1,"category":"اماكن","hint":"نذهب اليه عند المرض"},{"id":99,"word":"سوق","emojis":["🛒","🏪","💰","🌿"],"difficulty":1,"category":"اماكن","hint":"نتسوق منه الحاجيات"},{"id":100,"word":"مطعم","emojis":["🍽","🍳","🌟","😋"],"difficulty":1,"category":"اماكن","hint":"ناكل فيه الطعام"},{"id":101,"word":"حديقة","emojis":["🌿","🌸","🌳","🌺"],"difficulty":1,"category":"اماكن","hint":"مكان خضراء للترفيه"},{"id":102,"word":"شارع","emojis":["🛣","🏙","🚗","🌆"],"difficulty":1,"category":"اماكن","hint":"طريق يمشي فيه الناس"},{"id":103,"word":"غابة","emojis":["🌲","🌿","🍂","🏕"],"difficulty":1,"category":"اماكن","hint":"منطقة كثيفة بالاشجار"},{"id":104,"word":"شاطئ","emojis":["🏖","🌊","🌅","☀"],"difficulty":1,"category":"اماكن","hint":"حافة البحر الرملية"},{"id":105,"word":"مدينة","emojis":["🏙","🌆","🌃","🌉"],"difficulty":1,"category":"اماكن","hint":"تجمع سكاني كبير"},{"id":106,"word":"كتاب","emojis":["📚","📖","🌟","✍"],"difficulty":1,"category":"مدرسة","hint":"نقرا منه العلم"},{"id":107,"word":"قلم","emojis":["✏","📝","✍","📚"],"difficulty":1,"category":"مدرسة","hint":"نكتب به الحروف"},{"id":108,"word":"مدرسة","emojis":["📚","🏫","✏","🎒"],"difficulty":1,"category":"مدرسة","hint":"مكان نتعلم فيه"},{"id":109,"word":"معلم","emojis":["📚","🏫","✏","👨‍🏫"],"difficulty":1,"category":"مدرسة","hint":"يعلمنا العلم والمعرفة"},{"id":110,"word":"طالب","emojis":["📚","🏫","✏","🎒"],"difficulty":1,"category":"مدرسة","hint":"يدرس في المدرسة"},{"id":111,"word":"كرة","emojis":["⚽","🏀","🎾","🏐"],"difficulty":1,"category":"رياضة","hint":"تلعب في ملاعب متعددة"},{"id":112,"word":"سباحة","emojis":["🏊","💧","🌊","🏆"],"difficulty":1,"category":"رياضة","hint":"رياضة في الماء"},{"id":113,"word":"جري","emojis":["🏃","💨","💪","⏱"],"difficulty":1,"category":"رياضة","hint":"ابسط انواع الرياضة"},{"id":114,"word":"ملاكمة","emojis":["🥊","💪","🏆","🩸"],"difficulty":1,"category":"رياضة","hint":"رياضة قتالية باليدين"},{"id":115,"word":"فوز","emojis":["🏆","🌟","🎉","💪"],"difficulty":1,"category":"رياضة","hint":"تحقيق النصر في المباراة"},{"id":116,"word":"نوم","emojis":["😴","🌙","💤","🛏"],"difficulty":1,"category":"عام","hint":"راحة الجسم في الليل"},{"id":117,"word":"اكل","emojis":["🍽","😋","🔥","🌿"],"difficulty":1,"category":"عام","hint":"تناول الطعام للغذاء"},{"id":118,"word":"شرب","emojis":["💧","🥤","🌿","😋"],"difficulty":1,"category":"عام","hint":"ابتلاع السوائل"},{"id":119,"word":"حب","emojis":["❤","💕","🌹","💖"],"difficulty":1,"category":"عام","hint":"اقوى العواطف الانسانية"},{"id":120,"word":"وردة","emojis":["🌹","🌸","💕","🌺"],"difficulty":1,"category":"عام","hint":"زهرة جميلة تهدى"},{"id":121,"word":"زهرة","emojis":["🌸","🌺","🌷","💐"],"difficulty":1,"category":"عام","hint":"نبات جميل معطر"},{"id":122,"word":"شجرة","emojis":["🌲","🌿","🍂","🌳"],"difficulty":1,"category":"عام","hint":"نبات كبير ذو جذع"},{"id":123,"word":"حلم","emojis":["😴","🌙","💭","🌟"],"difficulty":1,"category":"عام","hint":"ما يراه النائم"},{"id":124,"word":"هدية","emojis":["🎁","💕","🌟","🎉"],"difficulty":1,"category":"عام","hint":"تقدم بمناسبة سعيدة"},{"id":125,"word":"احتفال","emojis":["🎉","🌟","💕","🎊"],"difficulty":1,"category":"عام","hint":"فرحة وبهجة بمناسبة"},{"id":126,"word":"طبيب","emojis":["🏥","💊","🩺","👨‍⚕️"],"difficulty":2,"category":"مهن","hint":"يشفي المرضى"},{"id":127,"word":"مهندس","emojis":["🔧","🏗","📐","💡"],"difficulty":2,"category":"مهن","hint":"يصمم ويبني"},{"id":128,"word":"محامي","emojis":["⚖","📜","👔","🏛"],"difficulty":2,"category":"مهن","hint":"يدافع امام المحاكم"},{"id":129,"word":"شرطي","emojis":["👮","🚔","🚨","🔒"],"difficulty":2,"category":"مهن","hint":"يحفظ الامن والنظام"},{"id":130,"word":"طيار","emojis":["✈","🌤","🛩","👨‍✈️"],"difficulty":2,"category":"مهن","hint":"يقود الطائرات"},{"id":131,"word":"طباخ","emojis":["🍳","👨‍🍳","🍽","🔥"],"difficulty":2,"category":"مهن","hint":"يصنع الاطباق اللذيذة"},{"id":132,"word":"فنان","emojis":["🎨","🖌","🖼","✨"],"difficulty":2,"category":"مهن","hint":"يرسم ويبدع"},{"id":133,"word":"موسيقار","emojis":["🎵","🎸","🎤","🎶"],"difficulty":2,"category":"مهن","hint":"يؤلف الموسيقى"},{"id":134,"word":"مزارع","emojis":["🌾","🚜","🌿","🏕"],"difficulty":2,"category":"مهن","hint":"يزرع الارض"},{"id":135,"word":"نجار","emojis":["🔨","🪚","🌲","🪵"],"difficulty":2,"category":"مهن","hint":"يصنع من الخشب"},{"id":136,"word":"كهربائي","emojis":["⚡","🔌","💡","🔧"],"difficulty":2,"category":"مهن","hint":"يتعامل مع الكهرباء"},{"id":137,"word":"مغني","emojis":["🎤","🎵","🌟","👨‍🎤"],"difficulty":2,"category":"مهن","hint":"يصدح بالاغاني"},{"id":138,"word":"ممثل","emojis":["🎭","🎬","🌟","🎤"],"difficulty":2,"category":"مهن","hint":"يؤدي الادوار"},{"id":139,"word":"صحفي","emojis":["📰","🎤","📸","💬"],"difficulty":2,"category":"مهن","hint":"يكتب الاخبار"},{"id":140,"word":"مصور","emojis":["📸","📷","🖼","🌟"],"difficulty":2,"category":"مهن","hint":"يلتقط الصور"},{"id":141,"word":"سيارة","emojis":["🚗","🛣","⛽","🔑"],"difficulty":2,"category":"مواصلات","hint":"تسير على الطريق"},{"id":142,"word":"حافلة","emojis":["🚌","🛣","🏙","🚏"],"difficulty":2,"category":"مواصلات","hint":"وسيلة نقل جماعية"},{"id":143,"word":"قطار","emojis":["🚂","🛤","🌿","💨"],"difficulty":2,"category":"مواصلات","hint":"يسير على السكة الحديدية"},{"id":144,"word":"طائرة","emojis":["✈","🌤","🌍","🛩"],"difficulty":2,"category":"مواصلات","hint":"تطير في السماء"},{"id":145,"word":"دراجة","emojis":["🚲","🌿","🏃","🛤"],"difficulty":2,"category":"مواصلات","hint":"تسير بالقدم والدواسة"},{"id":146,"word":"سفينة","emojis":["🚢","🌊","⛵","🌍"],"difficulty":2,"category":"مواصلات","hint":"تبحر في البحار"},{"id":147,"word":"قارب","emojis":["⛵","🌊","💧","🎣"],"difficulty":2,"category":"مواصلات","hint":"وسيلة صغيرة على الماء"},{"id":148,"word":"شاحنة","emojis":["🚛","🛣","📦","💪"],"difficulty":2,"category":"مواصلات","hint":"تنقل البضائع الثقيلة"},{"id":149,"word":"مترو","emojis":["🚇","🌆","🛤","🏙"],"difficulty":2,"category":"مواصلات","hint":"قطار تحت الارض"},{"id":150,"word":"صاروخ","emojis":["🚀","⭐","🌙","🔥"],"difficulty":2,"category":"مواصلات","hint":"يصل الى الفضاء"},{"id":151,"word":"هاتف","emojis":["📱","💬","📞","🌐"],"difficulty":2,"category":"تقنية","hint":"نتصل به مع الاخرين"},{"id":152,"word":"حاسوب","emojis":["💻","🖥","📊","🌐"],"difficulty":2,"category":"تقنية","hint":"جهاز الكتروني للحسابات"},{"id":153,"word":"تلفاز","emojis":["📺","🎬","🌟","🛋"],"difficulty":2,"category":"تقنية","hint":"نشاهد عليه البرامج"},{"id":154,"word":"ثلاجة","emojis":["❄","🏠","🍎","💧"],"difficulty":2,"category":"تقنية","hint":"تحفظ الطعام باردا"},{"id":155,"word":"غسالة","emojis":["💧","🌀","🏠","👕"],"difficulty":2,"category":"تقنية","hint":"تغسل الملابس"},{"id":156,"word":"مكيف","emojis":["❄","💨","🏠","🔌"],"difficulty":2,"category":"تقنية","hint":"يبرد الهواء"},{"id":157,"word":"فرن","emojis":["🔥","🍞","🏠","🍕"],"difficulty":2,"category":"تقنية","hint":"يطبخ الطعام بالحرارة"},{"id":158,"word":"انترنت","emojis":["🌐","💻","📱","🔗"],"difficulty":2,"category":"تقنية","hint":"شبكة معلومات عالمية"},{"id":159,"word":"روبوت","emojis":["🤖","⚙","💡","🔧"],"difficulty":2,"category":"تقنية","hint":"الة تعمل تلقائيا"},{"id":160,"word":"بطارية","emojis":["🔋","⚡","💡","🔌"],"difficulty":2,"category":"تقنية","hint":"تخزن الطاقة الكهربائية"},{"id":161,"word":"فندق","emojis":["🏨","🛏","🌟","💼"],"difficulty":2,"category":"اماكن","hint":"نقيم فيه عند السفر"},{"id":162,"word":"متحف","emojis":["🏛","🖼","📜","🔍"],"difficulty":2,"category":"اماكن","hint":"يحفظ التاريخ والاثار"},{"id":163,"word":"مكتبة","emojis":["📚","🏛","🔍","📖"],"difficulty":2,"category":"اماكن","hint":"تحتوي على الكتب"},{"id":164,"word":"سينما","emojis":["🎬","🍿","🌟","🎭"],"difficulty":2,"category":"اماكن","hint":"نشاهد فيه الافلام"},{"id":165,"word":"مسرح","emojis":["🎭","🌟","🎬","🎤"],"difficulty":2,"category":"اماكن","hint":"نشاهد فيه العروض"},{"id":166,"word":"مطار","emojis":["✈","🛩","🌍","🛄"],"difficulty":2,"category":"اماكن","hint":"مكان اقلاع الطائرات"},{"id":167,"word":"جامعة","emojis":["🎓","📚","🏫","🌍"],"difficulty":2,"category":"اماكن","hint":"اعلى مرحلة للتعليم"},{"id":168,"word":"بنك","emojis":["🏦","💰","💳","🔒"],"difficulty":2,"category":"اماكن","hint":"نودع فيه الاموال"},{"id":169,"word":"صيدلية","emojis":["💊","🏪","🔬","🩺"],"difficulty":2,"category":"اماكن","hint":"تبيع الادوية"},{"id":170,"word":"قصر","emojis":["🏰","👑","🌟","🏛"],"difficulty":2,"category":"اماكن","hint":"منزل الملوك الفاخر"},{"id":171,"word":"بركان","emojis":["🌋","🔥","💥","⛰"],"difficulty":2,"category":"طبيعة","hint":"جبل يقذف الحمم"},{"id":172,"word":"زلزال","emojis":["🌍","⚡","💥","🏚"],"difficulty":2,"category":"طبيعة","hint":"اهتزاز الارض"},{"id":173,"word":"اعصار","emojis":["🌀","💨","🌊","⚡"],"difficulty":2,"category":"طبيعة","hint":"عواصف دوامية مدمرة"},{"id":174,"word":"قوس قزح","emojis":["🌈","🌧","☀","✨"],"difficulty":2,"category":"طبيعة","hint":"قوس الوان بعد المطر"},{"id":175,"word":"شلال","emojis":["💧","🌊","🌿","⛰"],"difficulty":2,"category":"طبيعة","hint":"سقوط الماء من الجبل"},{"id":176,"word":"صحراء","emojis":["🏜","☀","🐪","🌵"],"difficulty":2,"category":"طبيعة","hint":"ارض جافة رملية"},{"id":177,"word":"جزيرة","emojis":["🌴","🌊","🏖","🌅"],"difficulty":2,"category":"طبيعة","hint":"ارض محاطة بالماء"},{"id":178,"word":"بحيرة","emojis":["💧","🌿","🏞","🦆"],"difficulty":2,"category":"طبيعة","hint":"مسطح مائي محاط بالارض"},{"id":179,"word":"نهر","emojis":["🌊","💧","🌿","🏞"],"difficulty":2,"category":"طبيعة","hint":"مجرى مائي متدفق"},{"id":180,"word":"كهف","emojis":["🪨","🦇","🌑","🌿"],"difficulty":2,"category":"طبيعة","hint":"حفرة في الجبل"},{"id":181,"word":"كرة قدم","emojis":["⚽","🏃","🏆","🥊"],"difficulty":2,"category":"رياضة","hint":"الرياضة الاكثر شعبية"},{"id":182,"word":"كرة سلة","emojis":["🏀","🏃","🏆","🎯"],"difficulty":2,"category":"رياضة","hint":"ترمى في السلة"},{"id":183,"word":"تنس","emojis":["🎾","🏃","🏆","🌟"],"difficulty":2,"category":"رياضة","hint":"تضرب بمضرب"},{"id":184,"word":"جمباز","emojis":["🤸","🌟","🏆","💪"],"difficulty":2,"category":"رياضة","hint":"حركات بهلوانية"},{"id":185,"word":"رفع اثقال","emojis":["🏋","💪","🏆","💥"],"difficulty":2,"category":"رياضة","hint":"رياضة القوة"},{"id":186,"word":"ركوب خيل","emojis":["🐴","🏇","🌿","🏆"],"difficulty":2,"category":"رياضة","hint":"الفروسية الاصيلة"},{"id":187,"word":"رماية","emojis":["🏹","🎯","💪","🏆"],"difficulty":2,"category":"رياضة","hint":"اصابة الهدف بالسهم"},{"id":188,"word":"كاراتيه","emojis":["🥋","💪","🏆","👊"],"difficulty":2,"category":"رياضة","hint":"فن قتالي ياباني"},{"id":189,"word":"تسلق","emojis":["🧗","⛰","💪","🌿"],"difficulty":2,"category":"رياضة","hint":"الصعود على الجبال"},{"id":190,"word":"غوص","emojis":["🤿","💧","🌊","🐟"],"difficulty":2,"category":"رياضة","hint":"الغوص في اعماق البحر"},{"id":191,"word":"قميص","emojis":["👔","🌿","🛍","🧵"],"difficulty":2,"category":"ملابس","hint":"يلبس على الجزء العلوي"},{"id":192,"word":"فستان","emojis":["👗","🌸","🛍","💕"],"difficulty":2,"category":"ملابس","hint":"ملبس نسائي جميل"},{"id":193,"word":"جاكيت","emojis":["🧥","❄","🌿","🛍"],"difficulty":2,"category":"ملابس","hint":"يلبس فوق الملابس"},{"id":194,"word":"بيجامة","emojis":["😴","🌙","🏠","🛏"],"difficulty":2,"category":"ملابس","hint":"ملابس النوم"},{"id":195,"word":"قبعة","emojis":["🎩","☀","🌿","🎪"],"difficulty":2,"category":"ملابس","hint":"توضع على الراس"},{"id":196,"word":"نظارة","emojis":["👓","🔍","👁","📚"],"difficulty":2,"category":"ملابس","hint":"تساعد في الرؤية"},{"id":197,"word":"خاتم","emojis":["💍","💕","🌟","✨"],"difficulty":2,"category":"ملابس","hint":"حلي في الاصبع"},{"id":198,"word":"حذاء","emojis":["👟","🏃","🌿","🛍"],"difficulty":2,"category":"ملابس","hint":"نلبسه للقدم"},{"id":199,"word":"جوارب","emojis":["🧦","🌿","🏠","👟"],"difficulty":2,"category":"ملابس","hint":"تلبس في القدم"},{"id":200,"word":"عباءة","emojis":["🖤","🌙","🕌","🌿"],"difficulty":2,"category":"ملابس","hint":"لباس اسلامي للمراة"},{"id":201,"word":"سرير","emojis":["🛏","😴","🌙","🏠"],"difficulty":2,"category":"منزل","hint":"نرتاح عليه في الليل"},{"id":202,"word":"كرسي","emojis":["🪑","🏠","🌿","💺"],"difficulty":2,"category":"منزل","hint":"نجلس عليه"},{"id":203,"word":"طاولة","emojis":["🪑","🏠","🌿","🍽"],"difficulty":2,"category":"منزل","hint":"نضع عليه الاشياء"},{"id":204,"word":"اريكة","emojis":["🛋","🏠","🌿","🌟"],"difficulty":2,"category":"منزل","hint":"كرسي وثير كبير"},{"id":205,"word":"مصباح","emojis":["💡","🏠","🌙","🌟"],"difficulty":2,"category":"منزل","hint":"يضيء الغرفة"},{"id":206,"word":"مراة","emojis":["🪞","💕","🌟","✨"],"difficulty":2,"category":"منزل","hint":"تعكس صورتك"},{"id":207,"word":"وسادة","emojis":["😴","🌙","🏠","☁"],"difficulty":2,"category":"منزل","hint":"نضعها تحت راسنا"},{"id":208,"word":"بطانية","emojis":["😴","🌙","🏠","❤"],"difficulty":2,"category":"منزل","hint":"تدفئنا في النوم"},{"id":209,"word":"باب","emojis":["🚪","🔑","🏠","🌿"],"difficulty":2,"category":"منزل","hint":"مدخل البيت"},{"id":210,"word":"نافذة","emojis":["🪟","🌿","🌸","☀"],"difficulty":2,"category":"منزل","hint":"نطل منها على الخارج"},{"id":211,"word":"شوكولاتة","emojis":["🍫","😋","💛","🌟"],"difficulty":2,"category":"طعام","hint":"حلوى بنية اللون"},{"id":212,"word":"كعكة","emojis":["🎂","🍰","🕯","🎉"],"difficulty":2,"category":"طعام","hint":"تعمل في المناسبات"},{"id":213,"word":"حلوى","emojis":["🍬","🌈","🎉","💕"],"difficulty":2,"category":"طعام","hint":"تسعد الاطفال"},{"id":214,"word":"ايس كريم","emojis":["🍦","❄","🌈","😋"],"difficulty":2,"category":"طعام","hint":"حلوى باردة مثلجة"},{"id":215,"word":"بيتزا","emojis":["🍕","🧀","🔥","😋"],"difficulty":2,"category":"طعام","hint":"فطيرة ايطالية لذيذة"},{"id":216,"word":"برجر","emojis":["🍔","🍟","😋","🔥"],"difficulty":2,"category":"طعام","hint":"وجبة سريعة شهيرة"},{"id":217,"word":"شاورمة","emojis":["🌯","🔥","🧅","😋"],"difficulty":2,"category":"طعام","hint":"اكلة شرقية لذيذة"},{"id":218,"word":"فلافل","emojis":["🫘","🔥","🥙","😋"],"difficulty":2,"category":"طعام","hint":"كرات مقلية من الحمص"},{"id":219,"word":"حمص","emojis":["🫘","🌿","🥙","😋"],"difficulty":2,"category":"طعام","hint":"معجون الحمص المفضل"},{"id":220,"word":"كبسة","emojis":["🍚","🔥","🌿","🐔"],"difficulty":2,"category":"طعام","hint":"اشهر اكلة سعودية"},{"id":221,"word":"علم","emojis":["🔬","💡","🌍","🧪"],"difficulty":2,"category":"علوم","hint":"منهج لفهم الكون"},{"id":222,"word":"رياضيات","emojis":["🔢","📊","💡","🧮"],"difficulty":2,"category":"علوم","hint":"علم الارقام والحساب"},{"id":223,"word":"فيزياء","emojis":["⚡","🔬","💡","🌍"],"difficulty":2,"category":"علوم","hint":"علم قوانين الطبيعة"},{"id":224,"word":"كيمياء","emojis":["🧪","🔬","💡","⚗"],"difficulty":2,"category":"علوم","hint":"علم المواد وتفاعلاتها"},{"id":225,"word":"تاريخ","emojis":["📜","⏰","🏛","📚"],"difficulty":2,"category":"علوم","hint":"يدرس احداث الماضي"},{"id":226,"word":"جغرافيا","emojis":["🌍","🗺","🏔","🌊"],"difficulty":2,"category":"علوم","hint":"علم الارض والمناطق"},{"id":227,"word":"مجهر","emojis":["🔬","🌿","💡","🧪"],"difficulty":2,"category":"علوم","hint":"يكبر الاشياء الصغيرة"},{"id":228,"word":"تلسكوب","emojis":["🔭","🌙","⭐","🌌"],"difficulty":2,"category":"علوم","hint":"يرى الاجرام البعيدة"},{"id":229,"word":"شهادة","emojis":["🎓","📜","🌟","💼"],"difficulty":2,"category":"علوم","hint":"وثيقة التخرج"},{"id":230,"word":"اختراع","emojis":["💡","⚙","🌟","✨"],"difficulty":2,"category":"علوم","hint":"ابداع جديد مفيد"},{"id":231,"word":"فرح","emojis":["😊","🌟","💕","🎉"],"difficulty":2,"category":"مشاعر","hint":"شعور ايجابي رائع"},{"id":232,"word":"حزن","emojis":["😢","💔","🌧","💜"],"difficulty":2,"category":"مشاعر","hint":"شعور بالالم الداخلي"},{"id":233,"word":"غضب","emojis":["😡","🔥","💥","😤"],"difficulty":2,"category":"مشاعر","hint":"انفعال شديد"},{"id":234,"word":"خوف","emojis":["😨","🌙","👻","💀"],"difficulty":2,"category":"مشاعر","hint":"شعور بالترهيب"},{"id":235,"word":"دهشة","emojis":["😲","🎉","💥","🌟"],"difficulty":2,"category":"مشاعر","hint":"مفاجاة مدهشة"},{"id":236,"word":"فخر","emojis":["😊","🏆","💪","👑"],"difficulty":2,"category":"مشاعر","hint":"اعتزاز بالنفس"},{"id":237,"word":"شجاعة","emojis":["💪","🦁","🌟","🛡"],"difficulty":2,"category":"مشاعر","hint":"الاقدام دون خوف"},{"id":238,"word":"صبر","emojis":["⏰","🌿","🌅","💕"],"difficulty":2,"category":"مشاعر","hint":"الانتظار باحتمال"},{"id":239,"word":"كرم","emojis":["🤝","❤","🌟","💰"],"difficulty":2,"category":"مشاعر","hint":"العطاء بسخاء"},{"id":240,"word":"امل","emojis":["🌅","🌟","💕","❤"],"difficulty":2,"category":"مشاعر","hint":"التطلع لمستقبل افضل"},{"id":241,"word":"السعودية","emojis":["🇸🇦","🌴","🕌","☀"],"difficulty":2,"category":"دول","hint":"ارض الحرمين الشريفين"},{"id":242,"word":"مصر","emojis":["🏛","🌊","🐪","🌍"],"difficulty":2,"category":"دول","hint":"ام الدنيا وبلد الفراعنة"},{"id":243,"word":"الامارات","emojis":["🌆","💰","🏗","🌊"],"difficulty":2,"category":"دول","hint":"دولة التنمية والتطوير"},{"id":244,"word":"تركيا","emojis":["🕌","🌊","🌹","🌍"],"difficulty":2,"category":"دول","hint":"بلد الحضارتين"},{"id":245,"word":"اليابان","emojis":["⛩","🌸","🌊","🗾"],"difficulty":2,"category":"دول","hint":"ارض الشمس المشرقة"},{"id":246,"word":"فرنسا","emojis":["🗼","🌹","🍷","🌆"],"difficulty":2,"category":"دول","hint":"بلد الجمال والموضة"},{"id":247,"word":"امريكا","emojis":["🗽","🌊","🌍","⭐"],"difficulty":2,"category":"دول","hint":"اكبر اقتصاد في العالم"},{"id":248,"word":"الصين","emojis":["🐉","🌊","🌿","🏯"],"difficulty":2,"category":"دول","hint":"اكبر دولة من حيث السكان"},{"id":249,"word":"روسيا","emojis":["❄","🌲","🐻","🏰"],"difficulty":2,"category":"دول","hint":"اكبر دولة مساحة"},{"id":250,"word":"البرازيل","emojis":["⚽","🌿","☕","🌊"],"difficulty":2,"category":"دول","hint":"دولة كرة القدم والامازون"},{"id":251,"word":"قرآن","emojis":["📖","🌙","⭐","🕌"],"difficulty":2,"category":"اسلام","hint":"كتاب الله المقدس"},{"id":252,"word":"صلاة","emojis":["🕌","🙏","🌙","⭐"],"difficulty":2,"category":"اسلام","hint":"عماد الدين الاسلامي"},{"id":253,"word":"رمضان","emojis":["🌙","⭐","🕌","🌟"],"difficulty":2,"category":"اسلام","hint":"شهر الصيام المبارك"},{"id":254,"word":"حج","emojis":["🕋","🌙","⭐","🤍"],"difficulty":2,"category":"اسلام","hint":"ركن من اركان الاسلام"},{"id":255,"word":"كعبة","emojis":["🕋","🌙","⭐","🤍"],"difficulty":2,"category":"اسلام","hint":"قبلة المسلمين في مكة"},{"id":256,"word":"زكاة","emojis":["💰","❤","🤝","🌟"],"difficulty":2,"category":"اسلام","hint":"فريضة مالية اسلامية"},{"id":257,"word":"صوم","emojis":["🌙","🕌","💧","⭐"],"difficulty":2,"category":"اسلام","hint":"الامتناع عن الطعام"},{"id":258,"word":"اذان","emojis":["🕌","🔊","🌙","⭐"],"difficulty":2,"category":"اسلام","hint":"نداء الصلاة"},{"id":259,"word":"وضوء","emojis":["💧","🙏","🕌","🌙"],"difficulty":2,"category":"اسلام","hint":"التطهر قبل الصلاة"},{"id":260,"word":"افطار","emojis":["🌙","🍽","🌟","🕌"],"difficulty":2,"category":"اسلام","hint":"الاكل بعد الاذان"},{"id":261,"word":"مغامرة","emojis":["🗺","🌍","⛰","🌟"],"difficulty":3,"category":"عام","hint":"رحلة مثيرة مجهولة"},{"id":262,"word":"ذكاء اصطناعي","emojis":["🤖","💡","🌐","🔬"],"difficulty":3,"category":"تقنية","hint":"الحاسب يتعلم كالانسان"},{"id":263,"word":"برمجة","emojis":["💻","🔡","🌐","⚙"],"difficulty":3,"category":"تقنية","hint":"لغة التواصل مع الحاسوب"},{"id":264,"word":"شبكة","emojis":["🌐","🔗","💻","🔧"],"difficulty":3,"category":"تقنية","hint":"تربط الاجهزة بعضها"},{"id":265,"word":"واي فاي","emojis":["📶","🌐","💻","📱"],"difficulty":3,"category":"تقنية","hint":"اتصال لاسلكي بالانترنت"},{"id":266,"word":"ساتلايت","emojis":["🛰","🌍","🌐","📡"],"difficulty":3,"category":"تقنية","hint":"قمر اصطناعي في الفضاء"},{"id":267,"word":"طاقة شمسية","emojis":["☀","⚡","🌍","🔋"],"difficulty":3,"category":"تقنية","hint":"طاقة متجددة من الشمس"},{"id":268,"word":"فيلسوف","emojis":["🤔","💭","📚","🌟"],"difficulty":3,"category":"مهن","hint":"يبحث في اسئلة الوجود"},{"id":269,"word":"محقق","emojis":["🔍","🕵","📋","🔒"],"difficulty":3,"category":"مهن","hint":"يكتشف الجرائم"},{"id":270,"word":"دبلوماسي","emojis":["🤝","🌐","🏛","🕊"],"difficulty":3,"category":"مهن","hint":"يمثل بلده في الخارج"},{"id":271,"word":"رائد اعمال","emojis":["💼","💡","🌟","📊"],"difficulty":3,"category":"مهن","hint":"يبني شركات ناجحة"},{"id":272,"word":"عالم","emojis":["🔬","💡","🌍","🧪"],"difficulty":3,"category":"مهن","hint":"يبحث في العلوم"},{"id":273,"word":"مخترع","emojis":["💡","⚙","🌟","✨"],"difficulty":3,"category":"مهن","hint":"يبتكر اشياء جديدة"},{"id":274,"word":"مستكشف","emojis":["🗺","🧭","🌍","⛵"],"difficulty":3,"category":"مهن","hint":"يكتشف مناطق مجهولة"},{"id":275,"word":"طيار فضاء","emojis":["🚀","🌙","⭐","👨‍🚀"],"difficulty":3,"category":"مهن","hint":"يسافر للفضاء"},{"id":276,"word":"الاردن","emojis":["🌹","🏛","🌊","🌿"],"difficulty":3,"category":"دول","hint":"بلد البتراء والطبيعة"},{"id":277,"word":"لبنان","emojis":["🌲","🌊","🌹","🏔"],"difficulty":3,"category":"دول","hint":"ارز لبنان الشهير"},{"id":278,"word":"المغرب","emojis":["🌊","🏛","🌹","🌿"],"difficulty":3,"category":"دول","hint":"بوابة القارة الافريقية"},{"id":279,"word":"ايران","emojis":["🕌","🌹","🌊","🌿"],"difficulty":3,"category":"دول","hint":"بلد الفرس والحضارة"},{"id":280,"word":"اليونان","emojis":["🏛","🌊","☀","🫒"],"difficulty":3,"category":"دول","hint":"مهد الحضارة الغربية"},{"id":281,"word":"القاهرة","emojis":["🏛","🌊","🐪","🌆"],"difficulty":3,"category":"مدن","hint":"عاصمة مصر ام الدنيا"},{"id":282,"word":"دبي","emojis":["🏙","💰","🌆","🏗"],"difficulty":3,"category":"مدن","hint":"مدينة المستقبل"},{"id":283,"word":"اسطنبول","emojis":["🕌","🌊","🌉","🌹"],"difficulty":3,"category":"مدن","hint":"مدينة القارتين"},{"id":284,"word":"مكة المكرمة","emojis":["🕋","🌙","⭐","🕌"],"difficulty":3,"category":"مدن","hint":"اقدس بقعة على الارض"},{"id":285,"word":"المدينة المنورة","emojis":["🕌","🌙","⭐","🌹"],"difficulty":3,"category":"مدن","hint":"ثاني اقدس مدينة اسلامية"},{"id":286,"word":"عود","emojis":["🎸","🌹","🌿","🎵"],"difficulty":3,"category":"موسيقى","hint":"الة موسيقية عربية"},{"id":287,"word":"ناي","emojis":["🎶","💨","🌿","🌙"],"difficulty":3,"category":"موسيقى","hint":"الة نفخية خشبية"},{"id":288,"word":"طبل","emojis":["🥁","🎵","🔊","💥"],"difficulty":3,"category":"موسيقى","hint":"الة ايقاعية"},{"id":289,"word":"كمان","emojis":["🎻","🎵","🌟","💕"],"difficulty":3,"category":"موسيقى","hint":"الة وترية كلاسيكية"},{"id":290,"word":"بيانو","emojis":["🎹","🎵","🌟","🏠"],"difficulty":3,"category":"موسيقى","hint":"الة مفاتيح مشهورة"},{"id":291,"word":"حرية","emojis":["🕊","🌍","💨","🌟"],"difficulty":3,"category":"مفاهيم","hint":"اغلى ما يملكه الانسان"},{"id":292,"word":"عدالة","emojis":["⚖","🌟","❤","🏛"],"difficulty":3,"category":"مفاهيم","hint":"اعطاء كل ذي حق حقه"},{"id":293,"word":"سلام","emojis":["🕊","❤","🌟","🌍"],"difficulty":3,"category":"مفاهيم","hint":"الهدوء وانعدام الحرب"},{"id":294,"word":"حكمة","emojis":["🦉","📚","💡","🌟"],"difficulty":3,"category":"مفاهيم","hint":"العلم المقرون بالتجربة"},{"id":295,"word":"ابداع","emojis":["🎨","💡","✨","🌟"],"difficulty":3,"category":"مفاهيم","hint":"توليد افكار جديدة"},{"id":296,"word":"ثقافة","emojis":["📚","🌍","🎭","🌟"],"difficulty":3,"category":"مفاهيم","hint":"موروث فكري وحضاري"},{"id":297,"word":"تراث","emojis":["🏛","📜","🌹","🌍"],"difficulty":3,"category":"مفاهيم","hint":"ارث الاجداد"},{"id":298,"word":"حضارة","emojis":["🏛","📜","🌍","🌟"],"difficulty":3,"category":"مفاهيم","hint":"تطور الانسان وعلمه"},{"id":299,"word":"استدامة","emojis":["🌍","🌿","♻","💡"],"difficulty":3,"category":"مفاهيم","hint":"مواكبة مصالح الاجيال"},{"id":300,"word":"بيئة","emojis":["🌍","🌿","🌊","💡"],"difficulty":3,"category":"مفاهيم","hint":"المحيط الذي نعيش فيه"},{"id":301,"word":"ليلة القدر","emojis":["🌙","⭐","🕌","✨"],"difficulty":3,"category":"اسلام","hint":"افضل ليلة في السنة"},{"id":302,"word":"زمزم","emojis":["💧","🕋","🌙","⭐"],"difficulty":3,"category":"اسلام","hint":"بئر مقدسة في مكة"},{"id":303,"word":"احرام","emojis":["🤍","🕋","🌙","⭐"],"difficulty":3,"category":"اسلام","hint":"ملابس الحج البيضاء"},{"id":304,"word":"طواف","emojis":["🕋","🔄","🌙","⭐"],"difficulty":3,"category":"اسلام","hint":"الدوران حول الكعبة"},{"id":305,"word":"منى","emojis":["⛺","🐑","🌙","⭐"],"difficulty":3,"category":"اسلام","hint":"مكان في الحج المبارك"},{"id":306,"word":"عرفات","emojis":["⛺","🌙","⭐","🌿"],"difficulty":3,"category":"اسلام","hint":"وقفة الحج الكبرى"},{"id":307,"word":"تسبيح","emojis":["📿","🙏","🌙","⭐"],"difficulty":3,"category":"اسلام","hint":"ذكر الله وتقديسه"},{"id":308,"word":"تراويح","emojis":["🕌","🌙","⭐","🙏"],"difficulty":3,"category":"اسلام","hint":"صلاة في رمضان"},{"id":309,"word":"اعتكاف","emojis":["🕌","🌙","⭐","😴"],"difficulty":3,"category":"اسلام","hint":"الاقامة في المسجد"},{"id":310,"word":"بسملة","emojis":["📖","🌙","⭐","🕌"],"difficulty":3,"category":"اسلام","hint":"بسم الله الرحمن الرحيم"},{"id":311,"word":"علم النفس","emojis":["🧠","💭","💡","📚"],"difficulty":3,"category":"علوم","hint":"دراسة السلوك والعقل"},{"id":312,"word":"اقتصاد","emojis":["💰","📊","🌍","💼"],"difficulty":3,"category":"علوم","hint":"علم توزيع الموارد"},{"id":313,"word":"سياسة","emojis":["🏛","🗳","💼","🌍"],"difficulty":3,"category":"علوم","hint":"فن ادارة الدولة"},{"id":314,"word":"فلسفة","emojis":["💭","🤔","🌟","📚"],"difficulty":3,"category":"علوم","hint":"البحث في الوجود"},{"id":315,"word":"لغويات","emojis":["🔤","💬","🌐","📚"],"difficulty":3,"category":"علوم","hint":"دراسة اللغة"},{"id":316,"word":"علم الفلك","emojis":["🔭","🌙","⭐","🌌"],"difficulty":3,"category":"علوم","hint":"دراسة الاجرام السماوية"},{"id":317,"word":"مسرحية","emojis":["🎭","🌟","🎬","🎤"],"difficulty":3,"category":"فنون","hint":"عرض درامي"},{"id":318,"word":"رواية","emojis":["📚","✍","🌟","💬"],"difficulty":3,"category":"فنون","hint":"كتاب قصصي طويل"},{"id":319,"word":"شعر","emojis":["✍","📚","🌟","💬"],"difficulty":3,"category":"فنون","hint":"كلام موزون مقفى"},{"id":320,"word":"خط عربي","emojis":["✍","🌹","🌟","🎨"],"difficulty":3,"category":"فنون","hint":"فن كتابة الحروف"},{"id":321,"word":"ميكانيكي","emojis":["🔧","🚗","⚙","🛠"],"difficulty":3,"category":"مهن","hint":"يصلح المحركات"},{"id":322,"word":"حلاق","emojis":["✂","💈","👨‍🦲","🪒"],"difficulty":3,"category":"مهن","hint":"يقص الشعر"},{"id":323,"word":"خباز","emojis":["🍞","🥐","🔥","👨‍🍳"],"difficulty":3,"category":"مهن","hint":"يصنع الخبز"},{"id":324,"word":"صياد","emojis":["🎣","🐟","🌊","⛵"],"difficulty":3,"category":"مهن","hint":"يصيد الاسماك"},{"id":325,"word":"بستاني","emojis":["🌿","🌸","🪴","✂"],"difficulty":3,"category":"مهن","hint":"يعتني بالحدائق"},{"id":326,"word":"محاسب","emojis":["💰","📊","💻","🔢"],"difficulty":3,"category":"مهن","hint":"يدير الحسابات المالية"},{"id":327,"word":"مترجم","emojis":["🌐","📝","💬","🔤"],"difficulty":3,"category":"مهن","hint":"يترجم بين اللغات"},{"id":328,"word":"مدرب","emojis":["🏋","📋","💪","🏆"],"difficulty":3,"category":"مهن","hint":"يعلم مهارات رياضية"},{"id":329,"word":"قاضي","emojis":["⚖","🏛","👔","📜"],"difficulty":3,"category":"مهن","hint":"يحكم في القضايا"},{"id":330,"word":"جندي","emojis":["🪖","🏕","🎖","🔫"],"difficulty":3,"category":"مهن","hint":"يدافع عن وطنه"},{"id":331,"word":"ديمقراطية","emojis":["🗳","🌍","🕊","🌟"],"difficulty":4,"category":"سياسة","hint":"نظام حكم الشعب"},{"id":332,"word":"استراتيجية","emojis":["🗺","♟","💡","📋"],"difficulty":4,"category":"ادارة","hint":"خطة شاملة لتحقيق هدف"},{"id":333,"word":"مفاوضات","emojis":["🤝","💬","⚖","🌟"],"difficulty":4,"category":"ادارة","hint":"محادثات للتوصل لاتفاق"},{"id":334,"word":"استثمار","emojis":["💰","📈","🌟","💼"],"difficulty":4,"category":"اقتصاد","hint":"توظيف المال للربح"},{"id":335,"word":"ميزانية","emojis":["💰","📊","💼","📋"],"difficulty":4,"category":"اقتصاد","hint":"خطة مالية سنوية"},{"id":336,"word":"تضخم","emojis":["📈","💰","🌍","💡"],"difficulty":4,"category":"اقتصاد","hint":"ارتفاع مستوى الاسعار"},{"id":337,"word":"تشريع","emojis":["📜","🏛","💡","🌟"],"difficulty":4,"category":"قانون","hint":"وضع القوانين والانظمة"},{"id":338,"word":"دستور","emojis":["📜","⚖","🏛","🌟"],"difficulty":4,"category":"قانون","hint":"القانون الاساسي للدولة"},{"id":339,"word":"حقوق الانسان","emojis":["❤","🌍","⚖","🕊"],"difficulty":4,"category":"قانون","hint":"حقوق اساسية للبشر"},{"id":340,"word":"معاهدة","emojis":["📜","🤝","🌍","🕊"],"difficulty":4,"category":"قانون","hint":"اتفاق رسمي بين دول"},{"id":341,"word":"ثورة صناعية","emojis":["🏭","⚙","💨","🌍"],"difficulty":4,"category":"تاريخ","hint":"تحول كبير في الانتاج"},{"id":342,"word":"العصر الذهبي","emojis":["🌟","📚","💡","🕌"],"difficulty":4,"category":"تاريخ","hint":"فترة ازدهار الحضارة الاسلامية"},{"id":343,"word":"الخلافة الاسلامية","emojis":["🕌","👑","📜","🌍"],"difficulty":4,"category":"تاريخ","hint":"حكم اسلامي موحد"},{"id":344,"word":"الحروب الصليبية","emojis":["⚔","🌍","📜","💀"],"difficulty":4,"category":"تاريخ","hint":"حروب دينية قديمة"},{"id":345,"word":"الفتح الاسلامي","emojis":["⚔","🌍","🕌","📜"],"difficulty":4,"category":"تاريخ","hint":"انتشار الاسلام"},{"id":346,"word":"علم الوراثة","emojis":["🧬","🔬","💡","🌿"],"difficulty":4,"category":"علوم","hint":"دراسة الجينات"},{"id":347,"word":"الفيزياء النووية","emojis":["⚛","🔬","💡","⚡"],"difficulty":4,"category":"علوم","hint":"دراسة النواة الذرية"},{"id":348,"word":"علم الاحياء الدقيقة","emojis":["🦠","🔬","💡","🌿"],"difficulty":4,"category":"علوم","hint":"دراسة الكائنات الدقيقة"},{"id":349,"word":"مجرة","emojis":["🌌","⭐","🌙","🚀"],"difficulty":4,"category":"فضاء","hint":"مجموعة ضخمة من النجوم"},{"id":350,"word":"كوكب","emojis":["🌍","🌙","⭐","🚀"],"difficulty":4,"category":"فضاء","hint":"جرم سماوي يدور حول النجم"},{"id":351,"word":"ثقب اسود","emojis":["🌑","⭐","💀","🌌"],"difficulty":4,"category":"فضاء","hint":"منطقة تبتلع كل شيء"},{"id":352,"word":"نيزك","emojis":["☄","⭐","💥","🌍"],"difficulty":4,"category":"فضاء","hint":"صخرة فضائية"},{"id":353,"word":"انفجار عظيم","emojis":["💥","🌌","⭐","🚀"],"difficulty":4,"category":"فضاء","hint":"نظرية نشاة الكون"},{"id":354,"word":"سلسلة كتل","emojis":["🔗","💻","🔒","🌐"],"difficulty":4,"category":"تقنية","hint":"تقنية البيانات المشفرة"},{"id":355,"word":"واقع افتراضي","emojis":["🥽","🌐","💡","✨"],"difficulty":4,"category":"تقنية","hint":"عالم رقمي محاكي"},{"id":356,"word":"حوسبة سحابية","emojis":["☁","💻","🌐","🔗"],"difficulty":4,"category":"تقنية","hint":"خدمات الحوسبة عبر الانترنت"},{"id":357,"word":"انترنت الاشياء","emojis":["📡","🌐","🔗","💡"],"difficulty":4,"category":"تقنية","hint":"ربط الاجهزة بالانترنت"},{"id":358,"word":"امن سيبراني","emojis":["💻","🔒","⚡","🌐"],"difficulty":4,"category":"تقنية","hint":"حماية الانظمة الرقمية"},{"id":359,"word":"عملة مشفرة","emojis":["🔐","💰","🌐","💻"],"difficulty":4,"category":"تقنية","hint":"عملة رقمية لامركزية"},{"id":360,"word":"واقع معزز","emojis":["🌍","👁","💡","✨"],"difficulty":4,"category":"تقنية","hint":"دمج الواقع بالرقمي"},{"id":361,"word":"تعلم عميق","emojis":["🤖","🧠","📊","🌐"],"difficulty":4,"category":"تقنية","hint":"التعلم الالي المتقدم"},{"id":362,"word":"خوارزمية","emojis":["🔢","💻","⚙","💡"],"difficulty":4,"category":"تقنية","hint":"سلسلة خطوات حل مسالة"},{"id":363,"word":"زراعة اعضاء","emojis":["🏥","❤","🔬","💡"],"difficulty":4,"category":"طب","hint":"نقل العضو من متبرع"},{"id":364,"word":"هندسة وراثية","emojis":["🧬","🔧","💡","🌿"],"difficulty":4,"category":"طب","hint":"تعديل الجينات"},{"id":365,"word":"وباء","emojis":["🦠","💀","🌍","😷"],"difficulty":4,"category":"طب","hint":"انتشار مرض واسع"},{"id":366,"word":"التصوف","emojis":["🌹","💕","🌙","📿"],"difficulty":4,"category":"اسلام","hint":"طريق روحاني في الاسلام"},{"id":367,"word":"الفقه","emojis":["📖","⚖","🌙","🕌"],"difficulty":4,"category":"اسلام","hint":"علم احكام الاسلام"},{"id":368,"word":"البلاغة","emojis":["📜","✍","🌟","💬"],"difficulty":4,"category":"ادب","hint":"فن الكلام البليغ"},{"id":369,"word":"الصرف","emojis":["🔤","📚","💡","🌟"],"difficulty":4,"category":"لغة","hint":"علم بنية الكلمات العربية"},{"id":370,"word":"النحو","emojis":["📝","📚","💡","🌟"],"difficulty":4,"category":"لغة","hint":"علم قواعد اللغة"},{"id":371,"word":"المتنبي","emojis":["📜","🌙","🌟","✍"],"difficulty":4,"category":"ادب","hint":"اعظم شعراء العرب"},{"id":372,"word":"ابن رشد","emojis":["📚","🌟","🏛","💡"],"difficulty":4,"category":"تاريخ","hint":"فيلسوف عربي عظيم"},{"id":373,"word":"التضامن","emojis":["🤝","💪","❤","🌍"],"difficulty":4,"category":"مفاهيم","hint":"الوقوف مع بعضنا"},{"id":374,"word":"المساواة","emojis":["⚖","🌍","❤","🌟"],"difficulty":4,"category":"مفاهيم","hint":"حق الجميع في المساواة"},{"id":375,"word":"الوطنية","emojis":["❤","🌍","🗺","🌟"],"difficulty":4,"category":"مفاهيم","hint":"الحب للوطن"},{"id":376,"word":"الهوية الثقافية","emojis":["🌍","📚","❤","🌟"],"difficulty":4,"category":"مفاهيم","hint":"ما يميز الامة"},{"id":377,"word":"التنوع الثقافي","emojis":["🌍","🌈","🤝","🌟"],"difficulty":4,"category":"مفاهيم","hint":"تعدد الثقافات"},{"id":378,"word":"التعايش","emojis":["🌍","🤝","❤","🌟"],"difficulty":4,"category":"مفاهيم","hint":"العيش المشترك بسلام"},{"id":379,"word":"الشفافية","emojis":["💡","✅","🌍","🌟"],"difficulty":4,"category":"حوكمة","hint":"الوضوح وعدم الغموض"},{"id":380,"word":"المساءلة","emojis":["⚖","💡","🌍","✅"],"difficulty":4,"category":"حوكمة","hint":"المحاسبة على الاخطاء"},{"id":381,"word":"الحوكمة","emojis":["🏛","💡","🌍","📋"],"difficulty":4,"category":"حوكمة","hint":"نظام ادارة فعال"},{"id":382,"word":"النزاهة","emojis":["❤","💡","✅","🌟"],"difficulty":4,"category":"حوكمة","hint":"الامانة والاستقامة"},{"id":383,"word":"التنمية المستدامة","emojis":["🌍","🌿","💡","📈"],"difficulty":4,"category":"تنمية","hint":"تطوير لا يضر المستقبل"},{"id":384,"word":"التحول الرقمي","emojis":["💻","🔄","🌍","💡"],"difficulty":4,"category":"تقنية","hint":"انتقال للعالم الرقمي"},{"id":385,"word":"الامن الغذائي","emojis":["🌾","🌍","💡","❤"],"difficulty":4,"category":"تنمية","hint":"توفر الغذاء للجميع"},{"id":386,"word":"ريادة الاعمال","emojis":["💼","💡","🌟","📊"],"difficulty":4,"category":"ادارة","hint":"انشاء اعمال تجارية"},{"id":387,"word":"سلسلة الامداد","emojis":["📦","🔗","🌍","⚙"],"difficulty":4,"category":"ادارة","hint":"سلسلة الانتاج والتوزيع"},{"id":388,"word":"الذكاء العاطفي","emojis":["🧠","❤","💡","🌟"],"difficulty":4,"category":"نفس","hint":"فهم المشاعر وادارتها"},{"id":389,"word":"الصحة النفسية","emojis":["🧠","💊","🛋","💡"],"difficulty":4,"category":"نفس","hint":"سلامة العقل والنفس"},{"id":390,"word":"الصدمة النفسية","emojis":["💔","😢","🧠","🌑"],"difficulty":4,"category":"نفس","hint":"جرح نفسي عميق"},{"id":391,"word":"الوعي الذاتي","emojis":["🧠","💡","🌟","👁"],"difficulty":4,"category":"نفس","hint":"معرفة النفس"},{"id":392,"word":"الميكانيكا الكمومية","emojis":["⚛","🔬","💡","🌌"],"difficulty":5,"category":"علوم","hint":"فيزياء عالم الجسيمات"},{"id":393,"word":"النسبية الخاصة","emojis":["⚛","💫","⏰","🌌"],"difficulty":5,"category":"علوم","hint":"نظرية انشتاين الزمانية"},{"id":394,"word":"الانطولوجيا","emojis":["💭","🌌","📚","🌟"],"difficulty":5,"category":"فلسفة","hint":"علم الوجود والكينونة"},{"id":395,"word":"الابستمولوجيا","emojis":["🧠","💭","📚","🌟"],"difficulty":5,"category":"فلسفة","hint":"فلسفة المعرفة"},{"id":396,"word":"الظاهراتية","emojis":["💭","👁","📚","🌟"],"difficulty":5,"category":"فلسفة","hint":"دراسة الظواهر الشعورية"},{"id":397,"word":"الوجودية","emojis":["💭","🌍","📚","🌟"],"difficulty":5,"category":"فلسفة","hint":"فلسفة وجود الانسان"},{"id":398,"word":"الهيرمنيوطيقا","emojis":["📖","🔍","💭","🌟"],"difficulty":5,"category":"فلسفة","hint":"فن تفسير النصوص"},{"id":399,"word":"البراغماتية","emojis":["💡","✅","🌟","🔧"],"difficulty":5,"category":"فلسفة","hint":"الفلسفة العملية النفعية"},{"id":400,"word":"الديالكتيك","emojis":["💬","🤔","📚","🌟"],"difficulty":5,"category":"فلسفة","hint":"التفكير المتناقض"},{"id":401,"word":"الموشحات الاندلسية","emojis":["🎵","🌹","🌿","🌙"],"difficulty":5,"category":"فنون","hint":"شعر وموسيقى اندلسي"},{"id":402,"word":"الدادائية","emojis":["🎨","🌀","❓","🌟"],"difficulty":5,"category":"فنون","hint":"حركة فنية طليعية"},{"id":403,"word":"السريالية","emojis":["🌀","💭","🌟","✨"],"difficulty":5,"category":"فنون","hint":"فن تصوير اللاوعي"},{"id":404,"word":"التجريدية","emojis":["🎨","🌀","💭","🌟"],"difficulty":5,"category":"فنون","hint":"فن مجرد بلا شكل محدد"},{"id":405,"word":"ما بعد الحداثة","emojis":["🌐","📚","🌀","🌟"],"difficulty":5,"category":"فنون","hint":"تيار فكري معاصر"},{"id":406,"word":"الاكسيولوجيا","emojis":["❤","📚","💡","🌟"],"difficulty":5,"category":"فلسفة","hint":"فلسفة القيم"},{"id":407,"word":"المنطق الصوري","emojis":["💡","🧠","📚","🔢"],"difficulty":5,"category":"فلسفة","hint":"علم القياس العقلي"},{"id":408,"word":"الفلسفة الاسلامية","emojis":["📖","💭","🕌","🌟"],"difficulty":5,"category":"اسلام","hint":"الفكر الفلسفي الاسلامي"},{"id":409,"word":"علم الكلام","emojis":["📖","💭","🕌","🧠"],"difficulty":5,"category":"اسلام","hint":"علم عقائد الاسلام"},{"id":410,"word":"المقام الروحي","emojis":["🌙","💕","🕌","🌟"],"difficulty":5,"category":"اسلام","hint":"مراتب التصوف"},{"id":411,"word":"الكشف الروحي","emojis":["🌟","💡","🌙","✨"],"difficulty":5,"category":"اسلام","hint":"تجلي الحقيقة للصوفي"},{"id":412,"word":"حجر الاسود","emojis":["🕋","⚫","🌙","⭐"],"difficulty":5,"category":"اسلام","hint":"حجر مقدس في مكة"},{"id":413,"word":"مقام ابراهيم","emojis":["🕋","👣","🌙","⭐"],"difficulty":5,"category":"اسلام","hint":"اثر قدم نبي الله"},{"id":414,"word":"وقفة عرفة","emojis":["🕋","🙏","🌙","⭐"],"difficulty":5,"category":"اسلام","hint":"اعظم يوم في الحج"},{"id":415,"word":"رمي الجمرات","emojis":["🕋","🪨","🌙","⭐"],"difficulty":5,"category":"اسلام","hint":"شعيرة في الحج"},{"id":416,"word":"الطوبولوجيا","emojis":["🌐","🔢","📚","💡"],"difficulty":5,"category":"علوم","hint":"علم الفضاءات الرياضية"},{"id":417,"word":"نظرية المعلومات","emojis":["💾","📊","💡","🌐"],"difficulty":5,"category":"علوم","hint":"قياس المعلومات"},{"id":418,"word":"نظرية الاحتمالات","emojis":["🎲","🔢","💡","📊"],"difficulty":5,"category":"علوم","hint":"دراسة المصادفة"},{"id":419,"word":"الحساب التفاضلي","emojis":["📊","🔢","💡","📈"],"difficulty":5,"category":"علوم","hint":"حساب التغير والحركة"},{"id":420,"word":"البيولوجيا الجزيئية","emojis":["🧬","🔬","💡","🌿"],"difficulty":5,"category":"علوم","hint":"دراسة جزيئات الحياة"},{"id":421,"word":"الانثروبولوجيا","emojis":["🌍","👥","📜","💡"],"difficulty":5,"category":"علوم","hint":"دراسة الانسان وثقافاته"},{"id":422,"word":"علم الاثار","emojis":["⛏","🏛","📜","🌍"],"difficulty":5,"category":"علوم","hint":"دراسة اثار الحضارات"},{"id":423,"word":"علم الاعصاب","emojis":["🧠","🔬","💡","⚡"],"difficulty":5,"category":"علوم","hint":"دراسة الجهاز العصبي"},{"id":424,"word":"الجراحة العصبية","emojis":["🧠","🏥","💊","🔬"],"difficulty":5,"category":"طب","hint":"جراحة في الدماغ"},{"id":425,"word":"الطاقة النووية","emojis":["⚛","⚡","🌍","🔬"],"difficulty":5,"category":"تقنية","hint":"طاقة من نواة الذرة"},{"id":426,"word":"التكنولوجيا الحيوية","emojis":["🧬","💡","🔬","🌿"],"difficulty":5,"category":"تقنية","hint":"تطبيقات الاحياء في التقنية"},{"id":427,"word":"الروبوتيكس","emojis":["🤖","⚙","💪","🌐"],"difficulty":5,"category":"تقنية","hint":"علم الروبوتات"},{"id":428,"word":"الذكاء العام الاصطناعي","emojis":["🤖","🧠","💡","🌐"],"difficulty":5,"category":"تقنية","hint":"ذكاء اصطناعي كامل"},{"id":429,"word":"نظرية الالعاب","emojis":["♟","💡","📊","🌟"],"difficulty":5,"category":"علوم","hint":"تحليل القرارات الاستراتيجية"},{"id":430,"word":"الكوزمولوجيا","emojis":["🌌","⭐","💥","🚀"],"difficulty":5,"category":"فضاء","hint":"علم الكون واصله"},{"id":431,"word":"نظرية الاوتار","emojis":["⭐","⚛","💭","🔬"],"difficulty":5,"category":"فضاء","hint":"نظرية فيزياء موحدة"},{"id":432,"word":"الكواركات","emojis":["⚛","🔬","💡","🌌"],"difficulty":5,"category":"علوم","hint":"اجزاء البروتونات"},{"id":433,"word":"البوزون هيغز","emojis":["⚛","🔬","💥","🌌"],"difficulty":5,"category":"علوم","hint":"جسيم مانح الكتلة"},{"id":434,"word":"الحضارة الاسلامية","emojis":["🕌","📚","🌍","🌟"],"difficulty":5,"category":"تاريخ","hint":"اسهامات المسلمين الحضارية"},{"id":435,"word":"النهضة العربية","emojis":["📚","💡","🌍","🌟"],"difficulty":5,"category":"تاريخ","hint":"يقظة الفكر العربي"},{"id":436,"word":"الاصلاح الديني","emojis":["📖","💡","🕌","🌟"],"difficulty":5,"category":"اسلام","hint":"تجديد الفهم الديني"},{"id":437,"word":"العقد الاجتماعي","emojis":["📜","🤝","🌍","💡"],"difficulty":5,"category":"سياسة","hint":"اساس المجتمع السياسي"},{"id":438,"word":"السياسة الخارجية","emojis":["🌍","🤝","💼","🏛"],"difficulty":5,"category":"سياسة","hint":"علاقات دولة بالاخرين"},{"id":439,"word":"العلاقات الدولية","emojis":["🌍","🤝","💼","🕊"],"difficulty":5,"category":"سياسة","hint":"علاقات بين الدول"},{"id":440,"word":"النظام الدولي","emojis":["🌍","🏛","🤝","🌟"],"difficulty":5,"category":"سياسة","hint":"نظام العلاقات الدولية"},{"id":441,"word":"الايديولوجيا","emojis":["💭","🌍","📚","🌟"],"difficulty":5,"category":"سياسة","hint":"منظومة افكار سياسية"},{"id":442,"word":"الهيمنة الثقافية","emojis":["📚","🌍","💪","🌟"],"difficulty":5,"category":"ثقافة","hint":"سيطرة ثقافة على اخرى"},{"id":443,"word":"الضمان الاجتماعي","emojis":["🔒","❤","🌍","💡"],"difficulty":5,"category":"مجتمع","hint":"حماية المواطنين ضد المخاطر"},{"id":444,"word":"مؤشر التنمية البشرية","emojis":["👥","💡","🌍","📈"],"difficulty":5,"category":"تنمية","hint":"قياس مستوى التطور"},{"id":445,"word":"اهداف التنمية المستدامة","emojis":["🌍","💡","📈","🌟"],"difficulty":5,"category":"تنمية","hint":"خطة الامم المتحدة 2030"},{"id":446,"word":"التعقيد والفوضى","emojis":["🌀","💥","⚡","🌑"],"difficulty":5,"category":"علوم","hint":"انظمة غير خطية"},{"id":447,"word":"الانبثاق","emojis":["🌱","💡","🌟","⭐"],"difficulty":5,"category":"علوم","hint":"ظهور خصائص غير متوقعة"},{"id":448,"word":"نظام الانتروبيا","emojis":["🔥","🌌","💫","⚛"],"difficulty":5,"category":"علوم","hint":"ميل الانظمة للفوضى"},{"id":449,"word":"فيزياء البلازما","emojis":["⚛","🔥","⚡","🔬"],"difficulty":5,"category":"علوم","hint":"دراسة المادة الرابعة"},{"id":450,"word":"الثورة الصناعية الرابعة","emojis":["🤖","🏭","💡","🌐"],"difficulty":5,"category":"تقنية","hint":"ثورة التقنيات المتقدمة"},{"id":451,"word":"امن المعلومات","emojis":["💻","🔒","🛡","⚡"],"difficulty":5,"category":"تقنية","hint":"حماية البيانات الرقمية"},{"id":452,"word":"هجوم سيبراني","emojis":["💻","⚡","💀","🌐"],"difficulty":5,"category":"تقنية","hint":"اختراق الانظمة الرقمية"},{"id":453,"word":"الاتمتة الذكية","emojis":["🤖","⚙","🔄","🌐"],"difficulty":5,"category":"تقنية","hint":"التشغيل الالي الذكي"},{"id":454,"word":"الحوسبة الكمومية","emojis":["⚛","💻","💡","🌌"],"difficulty":5,"category":"تقنية","hint":"حاسوب على مستوى الكم"},{"id":455,"word":"الاقتصاد الرقمي","emojis":["💻","💰","🌍","📊"],"difficulty":5,"category":"اقتصاد","hint":"الاقتصاد القائم على البيانات"},{"id":456,"word":"التجارة الالكترونية","emojis":["💻","🛒","💰","🌐"],"difficulty":5,"category":"اقتصاد","hint":"التسوق عبر الانترنت"},{"id":457,"word":"الادارة الاستراتيجية","emojis":["💼","🗺","💡","🌟"],"difficulty":5,"category":"ادارة","hint":"الادارة بمنظور بعيد"},{"id":458,"word":"قيادة التغيير","emojis":["💪","🔄","💡","🌟"],"difficulty":5,"category":"ادارة","hint":"قيادة التحولات المؤسسية"},{"id":459,"word":"ثقافة الابتكار","emojis":["🎨","💡","🌟","🚀"],"difficulty":5,"category":"ادارة","hint":"بيئة عمل تشجع الابداع"},{"id":460,"word":"التعليم المستمر","emojis":["📚","🔄","💡","🌟"],"difficulty":5,"category":"تعليم","hint":"التعلم مدى الحياة"},{"id":461,"word":"التعلم الذاتي","emojis":["📚","💡","🌟","🔍"],"difficulty":5,"category":"تعليم","hint":"التعلم بالاعتماد على النفس"},{"id":462,"word":"المهارات الرقمية","emojis":["💻","💡","🌟","📊"],"difficulty":5,"category":"تعليم","hint":"مهارات العصر الرقمي"},{"id":463,"word":"التفكير النقدي","emojis":["🤔","💡","📚","🌟"],"difficulty":5,"category":"تعليم","hint":"التحليل الموضوعي للافكار"},{"id":464,"word":"حل المشكلات","emojis":["🔍","💡","✅","🌟"],"difficulty":5,"category":"تعليم","hint":"ايجاد حلول للتحديات"},{"id":465,"word":"التواصل الفعال","emojis":["💬","🤝","💡","🌟"],"difficulty":5,"category":"مهارات","hint":"مهارة التعبير والاصغاء"},{"id":466,"word":"العمل الجماعي","emojis":["🤝","👥","💪","🌟"],"difficulty":5,"category":"مهارات","hint":"التعاون لتحقيق هدف"},{"id":467,"word":"القيادة الذاتية","emojis":["💪","💡","🌟","🎯"],"difficulty":5,"category":"مهارات","hint":"ادارة النفس وتطويرها"},{"id":468,"word":"ادارة الوقت","emojis":["⏰","💡","✅","🌟"],"difficulty":5,"category":"مهارات","hint":"استثمار الوقت بكفاءة"},{"id":469,"word":"الذكاء الاجتماعي","emojis":["👥","🧠","💡","🌟"],"difficulty":5,"category":"مهارات","hint":"فهم الاخرين والتفاعل معهم"},{"id":470,"word":"مهارات القرن الحادي والعشرين","emojis":["💡","🌐","🚀","🌟"],"difficulty":5,"category":"تعليم","hint":"كفاءات العصر الحديث"},{"id":471,"word":"رؤية 2030","emojis":["🇸🇦","🌟","💡","🚀"],"difficulty":5,"category":"تنمية","hint":"مستقبل المملكة العربية السعودية"},{"id":472,"word":"النجاح والتفوق","emojis":["🏆","🌟","💪","❤"],"difficulty":5,"category":"عام","hint":"تحقيق اهدافك باصرار وعزم"}];
+const ARABIC_POOL='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+const DIFF_COLORS={1:'#22C55E',2:'#3B82F6',3:'#F97316',4:'#EF4444',5:'#8B5CF6'};
+const DIFF_LABELS={1:'سهل',2:'متوسط',3:'صعب',4:'صعب جداً',5:'خبير'};
+const CHAPTERS=[
+  {id:1,label:'الفصل الأول',icon:'🌱',r:[1,100]},
+  {id:2,label:'الفصل الثاني',icon:'🌿',r:[101,200]},
+  {id:3,label:'الفصل الثالث',icon:'🌳',r:[201,320]},
+  {id:4,label:'الفصل الرابع',icon:'🏆',r:[321,400]},
+  {id:5,label:'الفصل الخامس',icon:'👑',r:[401,472]},
+];
+// Card gradient themes by category
+const CAT_THEMES={
+  'حيوانات':['#1a4a2a','#0d2a1a','#22C55E'],
+  'فواكه':['#4a1a2a','#2a0d1a','#EF4444'],
+  'جسم':['#1a2a4a','#0d1a2a','#3B82F6'],
+  'الوان':['#3a1a4a','#1a0d2a','#8B5CF6'],
+  'عائلة':['#4a2a1a','#2a1a0d','#F97316'],
+  'طبيعة':['#1a3a2a','#0d1a12','#10B981'],
+  'طعام':['#4a2a2a','#2a1212','#F87171'],
+  'اماكن':['#1a2a4a','#0d1a2a','#60A5FA'],
+  'مدرسة':['#3a2a1a','#1a140d','#FBBF24'],
+  'رياضة':['#1a1a4a','#0d0d2a','#818CF8'],
+  'ملابس':['#4a1a3a','#2a0d1a','#EC4899'],
+  'منزل':['#2a3a1a','#141a0d','#84CC16'],
+  'مهن':['#2a2a4a','#14142a','#6366F1'],
+  'مواصلات':['#1a3a4a','#0d1a2a','#06B6D4'],
+  'تقنية':['#1a1a3a','#0d0d1a','#7C3AED'],
+  'مشاعر':['#4a1a1a','#2a0d0d','#F43F5E'],
+  'دول':['#1a4a1a','#0d2a0d','#16A34A'],
+  'علوم':['#2a1a4a','#140d2a','#9333EA'],
+  'اسلام':['#2a2a1a','#14140d','#CA8A04'],
+  'موسيقى':['#3a1a4a','#1a0d2a','#A855F7'],
+  'مفاهيم':['#1a4a4a','#0d2a2a','#0891B2'],
+  'فلسفة':['#3a3a1a','#1a1a0d','#D97706'],
+  'تاريخ':['#4a3a1a','#2a1a0d','#B45309'],
+  'سياسة':['#1a2a3a','#0d141a','#0EA5E9'],
+  'فنون':['#4a1a4a','#2a0d2a','#C026D3'],
+  'ادب':['#3a2a4a','#1a142a','#9C6BE2'],
+  'لغة':['#2a4a2a','#142a14','#15803D'],
+  'نفس':['#4a2a3a','#2a141a','#DB2777'],
+  'فضاء':['#1a1a4a','#0a0a2a','#4F46E5'],
+  'طب':['#1a4a3a','#0d2a1a','#059669'],
+  'حوكمة':['#3a1a2a','#1a0d14','#BE185D'],
+  'تنمية':['#1a3a1a','#0d1a0d','#166534'],
+  'ادارة':['#2a3a4a','#141a2a','#1D4ED8'],
+  'اقتصاد':['#3a4a1a','#1a2a0d','#65A30D'],
+  'قانون':['#4a2a1a','#2a140d','#C2410C'],
+  'مجتمع':['#1a4a2a','#0d2a14','#047857'],
+  'ثقافة':['#4a3a2a','#2a1a14','#92400E'],
+  'مدن':['#2a2a3a','#14141a','#3730A3'],
+  'تعليم':['#1a2a4a','#0d142a','#1E40AF'],
+  'مهارات':['#3a1a3a','#1a0d1a','#7E22CE'],
+  'عام':['#2a2a2a','#141414','#6B7280'],
+};
+function getCardTheme(cat){return CAT_THEMES[cat]||['#1a2a3a','#0d1a2a','#3B82F6'];}
+
+let S={currentLevel:1,completedLevels:[],coins:100,lives:5,maxLives:5,streak:0,longestStreak:0,lastPlayedDate:null,totalStars:0,hintsUsed:0,settings:{sound:true,haptics:true}};
+let curChapter=1;
+let G={};
+
+function save(){try{localStorage.setItem('SWPRO',JSON.stringify(S));}catch(e){}}
+function load(){try{const d=localStorage.getItem('SWPRO');if(d)S={...S,...JSON.parse(d)};}catch(e){}}
+load();
+
+function fmt(n){return n>=1000?(n/1000).toFixed(1)+'K':String(n);}
+function normalize(s){return s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');}
+function checkAnswer(inp,w){return normalize(inp)===normalize(w);}
+function coinsFor(d){return d*10+10;}
+function starsFor(h,l){if(h===0&&l===0)return 3;if(h<=1&&l<=1)return 2;return 1;}
+function isUnlocked(id){return id===1||S.completedLevels.includes(id-1);}
+function isDone(id){return S.completedLevels.includes(id);}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='home')refreshHome();
+  if(id==='settings')refreshSettings();
+  if(id==='levelmap'){buildChapterTabs();buildGrid();}
+  window.scrollTo(0,0);
+}
+
+// ===== HOME =====
+function refreshHome(){
+  const total=LEVELS.length,done=S.completedLevels.length,pct=Math.round(done/total*100);
+  document.getElementById('h-coins').textContent=fmt(S.coins);
+  document.getElementById('h-lives').textContent=S.lives+'/'+S.maxLives;
+  document.getElementById('h-streak').textContent=S.streak;
+  document.getElementById('h-stars').textContent=fmt(S.totalStars);
+  document.getElementById('h-pct').textContent=pct+'%';
+  document.getElementById('h-bar').style.width=pct+'%';
+  document.getElementById('h-sub').textContent=done+' / '+total+' مستوى مكتمل';
+  document.getElementById('h-lvl-lbl').textContent='المستوى '+S.currentLevel;
+  const cats=['حيوانات','فواكه','طعام','مهن','دول','علوم','إسلام','تقنية'];
+  document.getElementById('cats-wrap').innerHTML=cats.map(c=>`<span class="cat-chip">${c}</span>`).join('');
+}
+
+// ===== LEVEL MAP =====
+function buildChapterTabs(){
+  document.getElementById('ch-tabs').innerHTML=CHAPTERS.map(c=>`
+    <button class="ch-tab ${curChapter===c.id?'active':''}" onclick="setChapter(${c.id})">${c.icon} ${c.label}</button>`).join('');
+}
+function setChapter(id){curChapter=id;buildChapterTabs();buildGrid();}
+function buildGrid(){
+  const ch=CHAPTERS[curChapter-1];
+  const lvls=LEVELS.filter(l=>l.id>=ch.r[0]&&l.id<=ch.r[1]);
+  const done=lvls.filter(l=>isDone(l.id)).length;
+  const pct=Math.round(done/lvls.length*100);
+  document.getElementById('ch-info-txt').textContent=`${ch.r[0]} – ${ch.r[1]}`;
+  document.getElementById('ch-pct-txt').textContent=`${done}/${lvls.length} (${pct}%)`;
+  document.getElementById('ch-prog-bar').style.width=pct+'%';
+  document.getElementById('lm-grid').innerHTML=lvls.map(l=>{
+    const unlocked=isUnlocked(l.id),done2=isDone(l.id),isCur=l.id===S.currentLevel;
+    let cls='lm-cell';
+    if(done2)cls+=' done';if(isCur)cls+=' current';if(!unlocked)cls+=' locked';
+    const border=unlocked&&!done2&&!isCur?`border-color:${DIFF_COLORS[l.difficulty]}33`:'' ;
+    const inner=done2?
+      `<svg width="18" height="18" viewBox="0 0 24 24" fill="#22C55E"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>`:
+      !unlocked?
+      `<svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.3)"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>`:
+      l.id;
+    const dot=isCur?'<div class="curr-dot"></div>':'';
+    const click=unlocked?`onclick="loadGame(${l.id})"`:'' ;
+    return `<div class="${cls}" style="${border}" ${click}>${inner}${dot}</div>`;
+  }).join('');
+}
+
+// ===== GAME =====
+function goSettings(){showScreen('settings');}
+function startCurrentLevel(){loadGame(S.currentLevel);}
+function loadGame(id){
+  const level=LEVELS.find(l=>l.id===id);
+  if(!level)return;
+  const kbRaw=genKb(level.word);
+  G={level,userInput:[],usedIdx:[],kb:kbRaw,revealedIdx:[],hintUsed:0,livesLost:0};
+  showScreen('game');
+  renderGame();
+}
+function genKb(word){
+  const letters=word.split(''),used=new Set(letters);
+  const extras=ARABIC_POOL.filter(l=>!used.has(l)).sort(()=>Math.random()-.5);
+  const total=Math.max(12,letters.length+6);
+  return [...letters,...extras.slice(0,total-letters.length)].sort(()=>Math.random()-.5);
+}
+function renderGame(){
+  const{level,userInput,kb,usedIdx,revealedIdx}=G;
+  const wArr=level.word.split('');
+  const color=DIFF_COLORS[level.difficulty];
+  document.getElementById('g-lvl-num').textContent='المستوى '+level.id;
+  const badge=document.getElementById('g-cat-badge');
+  badge.textContent=level.category+' · '+DIFF_LABELS[level.difficulty];
+  badge.style.cssText=`background:${color}22;color:${color};border:1px solid ${color}44`;
+  document.getElementById('g-coins-val').textContent=S.coins;
+  // Lives
+  document.getElementById('g-lives').innerHTML=Array.from({length:S.maxLives}).map((_,i)=>i<S.lives?
+    `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#EF4444"/></svg>`:
+    `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#2a2a3a" stroke="#3a3a5a" stroke-width="1"/></svg>`
+  ).join('');
+  // Cards
+  const theme=getCardTheme(level.category);
+  const cardColors=[
+    ['#1E3A5F','#2E6B9E'],['#5F1E3A','#9E2E6B'],
+    ['#3A5F1E','#6B9E2E'],['#5F3A1E','#9E6B2E'],
+  ];
+  document.getElementById('g-cards').innerHTML=level.emojis.map((em,i)=>{
+    const [c1,c2]=cardColors[i%4];
+    return `<div class="pic-card" style="background:linear-gradient(135deg,${c1},${c2})">
+      <div style="position:absolute;inset:0;opacity:0.05;background:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 1px,transparent 8px)"></div>
+      <div class="pic-card-circle" style="background:rgba(255,255,255,0.07)">
+        <span class="pic-emoji">${em}</span>
+      </div>
+    </div>`;
+  }).join('');
+  // Answer boxes
+  document.getElementById('g-ans-row').innerHTML=wArr.map((_,i)=>{
+    const f=userInput[i];
+    const isRev=f&&revealedIdx.includes(f.ki);
+    let cls='ans-box';
+    if(f)cls+=' filled';if(isRev)cls+=' revealed';
+    return `<div class="${cls}">${f?f.l:''}</div>`;
+  }).join('');
+  document.getElementById('g-hint-lbl').textContent='💡 '+level.hint;
+  // Keyboard
+  const half=Math.ceil(kb.length/2);
+  const rend=(letter,i)=>{
+    const used=usedIdx.includes(i),removed=letter==='❌';
+    let cls='key';
+    if(used)cls+=' used';if(removed)cls+=' removed';
+    const dis=used||removed?'disabled':'';
+    return `<button class="${cls}" ${dis} onclick="pressKey('${letter}',${i})">${removed?'':letter}</button>`;
+  };
+  document.getElementById('kb-row1').innerHTML=kb.slice(0,half).map((l,i)=>rend(l,i)).join('');
+  document.getElementById('kb-row2').innerHTML=kb.slice(half).map((l,ii)=>rend(l,ii+half)).join('')+
+    `<button class="key-del" onclick="pressBack()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z"/></svg>
+    </button>`;
+}
+
+function pressKey(letter,idx){
+  if(G.usedIdx.includes(idx)||letter==='❌')return;
+  if(G.userInput.length>=G.level.word.length)return;
+  G.userInput.push({l:letter,ki:idx});G.usedIdx.push(idx);
+  renderGame();
+  if(G.userInput.length===G.level.word.length){
+    const ans=G.userInput.map(x=>x.l).join('');
+    if(checkAnswer(ans,G.level.word)){
+      setTimeout(()=>showWin(),250);
+    } else {
+      const row=document.getElementById('g-ans-row');
+      row.classList.add('shaking');
+      setTimeout(()=>row.classList.remove('shaking'),450);
+      setTimeout(()=>{
+        G.userInput=[];G.usedIdx=[];
+        if(S.lives>0){S.lives--;G.livesLost++;save();}
+        if(S.lives===0){renderGame();setTimeout(()=>openModal('fail-overlay'),350);}
+        else renderGame();
+      },550);
+    }
+  }
+}
+
+function pressBack(){
+  if(!G.userInput.length)return;
+  const last=G.userInput[G.userInput.length-1];
+  if(G.revealedIdx.includes(last.ki))return;
+  G.userInput.pop();G.usedIdx=G.usedIdx.filter(i=>i!==last.ki);
+  renderGame();
+}
+
+// ===== WIN =====
+function showWin(){
+  const coins=coinsFor(G.level.difficulty);
+  const stars=starsFor(G.hintUsed,G.livesLost);
+  const already=isDone(G.level.id);
+  if(!already){
+    S.completedLevels.push(G.level.id);S.coins+=coins;S.totalStars+=stars;
+    const today=new Date().toDateString();
+    S.streak=S.lastPlayedDate===today?S.streak:S.streak+1;
+    S.longestStreak=Math.max(S.longestStreak,S.streak);
+    S.lastPlayedDate=today;
+  }
+  S.currentLevel=Math.max(S.currentLevel,G.level.id+1);save();
+  document.getElementById('win-word-txt').textContent=G.level.word;
+  document.getElementById('win-coins-txt').textContent=already?'تم حله سابقاً':'+'+coins+' عملة';
+  // Stars
+  const sr=document.getElementById('win-stars');
+  sr.innerHTML=Array.from({length:3}).map((_,i)=>
+    `<div class="star-wrap ${i<stars?'star-anim':''}" style="animation-delay:${i*0.15}s">
+      <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="${i<stars?'#F5C518':'#2a2a3a'}"/></svg>
+    </div>`).join('');
+  const nb=document.getElementById('win-next-btn');
+  nb.textContent=G.level.id<LEVELS.length?'المستوى التالي ←':'🏆 أكملت جميع المستويات!';
+  spawnConfetti();
+  openModal('win-overlay');
+}
+
+function spawnConfetti(){
+  const wrap=document.getElementById('confetti');
+  wrap.innerHTML='';
+  const colors=['#F5C518','#EF4444','#22C55E','#3B82F6','#8B5CF6','#F97316'];
+  for(let i=0;i<20;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.cssText=`left:${Math.random()*100}%;top:90%;background:${colors[i%colors.length]};transform:rotate(${Math.random()*360}deg);animation:confetti ${.8+Math.random()*.8}s ${Math.random()*.4}s forwards`;
+    wrap.appendChild(el);
+  }
+}
+const style2=document.createElement('style');
+style2.textContent='@keyframes confetti{0%{transform:translateY(0) rotate(0) scale(1);opacity:1}100%{transform:translateY(-200px) rotate(720deg) scale(0);opacity:0}}';
+document.head.appendChild(style2);
+
+function goNext(){
+  closeModal('win-overlay');
+  const next=G.level.id+1;
+  if(next<=LEVELS.length)loadGame(next);else showScreen('home');
+}
+
+// ===== HINTS =====
+function openHints(){document.getElementById('hint-overlay').classList.add('show');}
+function closeHints(e){if(!e||e.target.id==='hint-overlay')document.getElementById('hint-overlay').classList.remove('show');}
+function doHint(type){
+  const costs={letter:50,remove:75,word:150};
+  const cost=costs[type];
+  if(S.coins<cost){alert('تحتاج '+cost+' عملة');return;}
+  S.coins-=cost;S.hintsUsed++;G.hintUsed++;save();
+  document.getElementById('hint-overlay').classList.remove('show');
+  if(type==='letter'){
+    const wArr=G.level.word.split('');
+    const wrongPos=wArr.findIndex((_,i)=>!G.userInput[i]||G.userInput[i].l!==wArr[i]);
+    if(wrongPos===-1)return;
+    const letter=wArr[wrongPos];
+    const ki=G.kb.findIndex((l,i)=>l===letter&&!G.usedIdx.includes(i));
+    if(ki===-1)return;
+    while(G.userInput.length<wrongPos)G.userInput.push(null);
+    if(G.userInput.length===wrongPos)G.userInput.push({l:letter,ki});
+    else G.userInput[wrongPos]={l:letter,ki};
+    G.userInput=G.userInput.filter(Boolean).slice(0,wrongPos+1);
+    G.usedIdx.push(ki);G.revealedIdx.push(ki);
+  } else if(type==='remove'){
+    const ws=new Set(G.level.word.split(''));
+    G.kb=G.kb.map(l=>ws.has(l)?l:'❌');
+  } else {
+    setTimeout(()=>showWin(),200);return;
+  }
+  renderGame();
+}
+
+// ===== MODALS =====
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+// ===== SETTINGS =====
+function refreshSettings(){
+  document.getElementById('s-completed').textContent=S.completedLevels.length;
+  document.getElementById('s-stars').textContent=S.totalStars;
+  document.getElementById('s-coins').textContent=S.coins;
+  document.getElementById('s-streak').textContent=S.longestStreak+' يوم';
+  document.getElementById('t-sound').className='toggle '+(S.settings.sound?'on':'off');
+  document.getElementById('t-haptic').className='toggle '+(S.settings.haptics?'on':'off');
+}
+function toggleSetting(k){S.settings[k]=!S.settings[k];save();refreshSettings();}
+function resetGame(){
+  if(!confirm('هل أنت متأكد؟ سيتم حذف كل تقدمك!'))return;
+  localStorage.removeItem('SWPRO');
+  S={currentLevel:1,completedLevels:[],coins:100,lives:5,maxLives:5,streak:0,longestStreak:0,lastPlayedDate:null,totalStars:0,hintsUsed:0,settings:{sound:true,haptics:true}};
+  save();showScreen('home');
+}
+
+// Lives regen
+setInterval(()=>{if(S.lives<S.maxLives){S.lives++;save();if(document.getElementById('game').classList.contains('active'))renderGame();}},30*60*1000);
+
+refreshHome();
+</script>
+</body>
+</html>
